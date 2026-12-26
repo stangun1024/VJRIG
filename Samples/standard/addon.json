@@ -5,30 +5,6 @@
   "version": "0.1.0",
   "addons": [
     {
-      "id": "dock.reactive",
-      "title": "Audio Reactive",
-      "kind": "dock",
-      "input": [
-        "state"
-      ],
-      "output": [
-        "commands"
-      ],
-      "commands": [],
-      "settings": {},
-      "entry": "./automation/generator.mjs",
-      "api": 1,
-      "requires": [],
-      "multiple": false,
-      "optional": false,
-      "service": "reactive",
-      "providers": [
-        "serviceFactory"
-      ],
-      "behavior": "shared",
-      "replaces": true
-    },
-    {
       "id": "dock.beat",
       "title": "Beat Generator",
       "kind": "dock",
@@ -943,155 +919,6 @@
       "replaces": true
     },
     {
-      "id": "picture",
-      "title": "映像レイヤー",
-      "kind": "layer",
-      "input": [
-        "deck"
-      ],
-      "output": [
-        "video"
-      ],
-      "commands": [],
-      "settings": {
-        "deck": {
-          "type": "deck",
-          "label": "映像デッキ"
-        },
-        "x": {
-          "type": "number",
-          "label": "X",
-          "default": 1248
-        },
-        "y": {
-          "type": "number",
-          "label": "Y",
-          "default": 36
-        },
-        "width": {
-          "type": "number",
-          "label": "幅",
-          "min": 1,
-          "default": 636
-        },
-        "height": {
-          "type": "number",
-          "label": "高さ",
-          "min": 1,
-          "default": 358
-        },
-        "opacity": "%"
-      },
-      "entry": "./picture.mjs",
-      "api": 1,
-      "requires": [],
-      "multiple": true,
-      "optional": false,
-      "preview": true,
-      "layerInput": "deck",
-      "behavior": "create",
-      "replaces": true
-    },
-    {
-      "id": "branch",
-      "title": "映像分岐FX",
-      "kind": "layer",
-      "input": [
-        "deck"
-      ],
-      "output": [
-        "video"
-      ],
-      "commands": [],
-      "settings": {
-        "deck": {
-          "type": "deck",
-          "label": "映像デッキ"
-        },
-        "filter": {
-          "type": "select",
-          "label": "加工",
-          "default": "mono",
-          "choices": {
-            "mono": "モノクロ",
-            "invert": "色反転",
-            "sepia": "セピア"
-          },
-          "help": "同じデッキと加工を選ぶと、加工した映像を共有します。"
-        },
-        "x": {
-          "type": "integer",
-          "label": "左端 X",
-          "default": 1248
-        },
-        "y": {
-          "type": "integer",
-          "label": "上端 Y",
-          "default": 36
-        },
-        "width": {
-          "type": "integer",
-          "label": "幅",
-          "min": 1,
-          "default": 640
-        },
-        "height": {
-          "type": "integer",
-          "label": "高さ",
-          "min": 1,
-          "default": 360
-        },
-        "opacity": {
-          "type": "number",
-          "label": "不透明度（%）",
-          "min": 0,
-          "max": 100,
-          "default": 100
-        },
-        "reactive": {
-          "type": "boolean",
-          "label": "音量に合わせて不透明度を変える",
-          "help": "音声設定の解析音量を使います。解析停止中は透明になります。"
-        },
-        "gain": {
-          "type": "number",
-          "label": "音量感度（倍）",
-          "min": 0,
-          "max": 20,
-          "step": 0.1,
-          "default": 1
-        },
-        "curve": {
-          "type": "number",
-          "label": "反応カーブ（1で直線）",
-          "min": 0.1,
-          "max": 5,
-          "step": 0.1,
-          "default": 1
-        },
-        "invertLevel": {
-          "type": "boolean",
-          "label": "音量の反応を反転"
-        },
-        "smoothing": {
-          "type": "integer",
-          "label": "反応を滑らかにする（ms）",
-          "min": 0,
-          "max": 5000,
-          "default": 0
-        }
-      },
-      "entry": "./branch.mjs",
-      "api": 1,
-      "requires": [],
-      "multiple": true,
-      "optional": false,
-      "preview": true,
-      "layerInput": "deck",
-      "behavior": "connect",
-      "replaces": true
-    },
-    {
       "id": "text",
       "title": "テキスト",
       "kind": "layer",
@@ -1143,7 +970,7 @@
     },
     {
       "id": "route",
-      "title": "配線レイヤー",
+      "title": "映像レイヤー",
       "kind": "layer",
       "input": [
         "video"
@@ -1153,24 +980,33 @@
       ],
       "commands": [],
       "settings": {
+        "fit": {
+          "type": "select",
+          "label": "表示方法",
+          "choices": {
+            "contain": "縦横比を維持",
+            "stretch": "枠に引き伸ばす"
+          },
+          "default": "contain"
+        },
         "x": {
-          "type": "integer",
+          "type": "number",
           "label": "左端 X",
           "default": 0
         },
         "y": {
-          "type": "integer",
+          "type": "number",
           "label": "上端 Y",
           "default": 0
         },
         "width": {
-          "type": "integer",
+          "type": "number",
           "label": "幅",
           "min": 1,
           "default": 640
         },
         "height": {
-          "type": "integer",
+          "type": "number",
           "label": "高さ",
           "min": 1,
           "default": 360
@@ -1216,8 +1052,30 @@
       "replaces": true
     },
     {
+      "id": "video.mix",
+      "title": "MIX",
+      "kind": "video",
+      "input": [
+        "in",
+        "over"
+      ],
+      "output": [
+        "out"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./video.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "preview": true,
+      "behavior": "connect",
+      "replaces": true
+    },
+    {
       "id": "video.blend",
-      "title": "2映像の合成",
+      "title": "A/B MIX",
       "kind": "video",
       "input": [
         "in",
@@ -1478,7 +1336,7 @@
       "optional": false,
       "multiple": true,
       "id": "mx.cross",
-      "title": "グループ A/B",
+      "title": "メインフェーダー・MASTER",
       "kind": "dock",
       "behavior": "shared",
       "managed": true,
@@ -1649,7 +1507,7 @@
         "matrix.logo",
         "matrix.hold"
       ],
-      "description": "ワークスペースの映像をA/B合成。独立したロゴ送出、ホールドFX、各段の一時表示に対応",
+      "description": "映像ノードで各段を合成。独立したロゴ送出、ホールドFX、各段の一時表示に対応",
       "settings": {
         "layerCount": {
           "type": "integer",

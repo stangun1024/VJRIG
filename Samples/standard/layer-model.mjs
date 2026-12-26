@@ -27,13 +27,13 @@ export const layerModel={
  binding(graph,id){return graph.matrixSix?.bindings?.[id]},
  legacyGrid:true,session:performanceSession,sessionKey:'layers',
  options(graph){return {columns:6,trigger:false,replace:'inherit',blend:graph.matrixSix?.defaultBlend??'source-over'}},
- validate({channels,matrixSix}){
+ validate({channels,matrixSix,video}){
   if(!Array.isArray(matrixSix?.rows)||!Array.isArray(matrixSix?.slots)||!Array.isArray(matrixSix?.groups)||
     matrixSix.rows.some(r=>!r||!Number.isFinite(r.opacity)||r.opacity<0||r.opacity>100||
      !Object.hasOwn(modes,r.blend)||!Number.isFinite(r.volume??100)||(r.volume??100)<0||(r.volume??100)>100)||
     matrixSix.slots.some(row=>!Array.isArray(row)||row.length!==12)||
     !Number.isFinite(matrixSix.master)||matrixSix.master<0||matrixSix.master>100||
-    !Number.isFinite(matrixSix.cross)||matrixSix.cross<0||matrixSix.cross>100||
+    !video?.mixNodes&&(!Number.isFinite(matrixSix.cross)||matrixSix.cross<0||matrixSix.cross>100)||
     matrixSix.rows.length!==channels.length||matrixSix?.slots?.length!==channels.length)throw Error('デッキの接続と合成設定を確認してください')
  },
  route({graph,channels,previous,decks,inputs,mode,mix}){

@@ -14,18 +14,22 @@ export function activate(ctx){
  if(port||n.settings.deck){
   const c=document.createElement('canvas')
   const video=port?'video:'+port:n.settings.deck
-  c.style.cssText='flex:1;min-height:38px;height:0;width:100%;object-fit:contain;background:#08090d'
+  c.className='module-preview'
   root.append(c);ctx.preview(c,()=>video)
  }
  if(n.addon==='video.fx')return fxPanel(ctx,id,n)
  const key=layer?'opacity':n.addon==='video.blend'?'amount':''
  if(!key||layer&&!Object.hasOwn(n.settings,key))return
+ root.classList.add('amount-panel')
  const field=document.createElement('label'),out=document.createElement('output')
  field.className='line'
- field.textContent=layer?'不透明度':'重ねる割合'
+ const label=document.createElement('span')
+ label.textContent=layer?'不透明度':'A/B MIX ・ B'
  const input=document.createElement('input')
  input.type='range'
- field.append(input,out);root.append(field)
+ input.title=label.textContent
+ input.setAttribute('aria-label',label.textContent)
+ field.append(label,input,out);root.append(field)
  let busy=0
  input.oninput=async()=>{
   const value=Number(input.value)

@@ -7,11 +7,12 @@ class MonitorPanel{
   this.level(shell.db.phonesVolume??25)
  }
  sync(data){
-  const changed=JSON.stringify(this.devices)!==JSON.stringify(data.devices)||JSON.stringify(this.inputs)!==JSON.stringify(data.inputs)
+  const changed=this.hasInput!==data.hasInput||JSON.stringify(this.devices)!==JSON.stringify(data.devices)||JSON.stringify(this.inputs)!==JSON.stringify(data.inputs)
   const source=shell.$('#analysisSource')
   if(source&&source.value===this.analysis&&this.analysis!==data.analysis)source.value=data.analysis
   this.devices=data.devices
   this.inputs=data.inputs
+  this.hasInput=data.hasInput
   this.analysis=data.analysis
   const stop=shell.$('#analysisStop')
   stop.hidden=!data.analysis
@@ -70,13 +71,14 @@ class MonitorPanel{
    '<p>ミックスは本番音声がオフでも解析できます。外部入力は解析専用で、スピーカーには流れません。構成の切り替えで停止します。</p>'+
    '<p id="soundHint" role="status"></p>'+shell.actions(side?'保存して '+side.toUpperCase()+' を試聴':'保存','saveAudio',side||''))
   this.fillDevices()
-  for(const id of ['phonesDevice','programDevice','programEnabled'])shell.$('#'+id).onchange=()=>this.validate()
+  for(const id of ['phonesDevice','programDevice','programEnabled','analysisSource'])shell.$('#'+id).onchange=()=>this.validate()
+  if('hasInput' in sdk.state.audio)shell.send('refreshAudioDevices')
  }
  fillDevices(){
   const source=shell.$('#analysisSource'),selected=source.options.length?source.value:this.analysis
   source.replaceChildren(new Option('オフ',''),new Option('ミックス全体（フェーダー連動）','master'))
   for(const d of sdk.state.graph.decks)source.add(new Option('デッキ '+d.toUpperCase()+'（フェーダー前）','deck:'+d))
-  source.add(new Option('外部入力 · 既定のマイク／ライン入力','input:default'))
+  source.add(new Option('外部入力 · 既定のマイク／ライン入力'+(this.hasInput===false?'（未検出）':''),'input:default'))
   for(const [i,d] of this.inputs.entries())source.add(new Option('外部入力 · '+(d.label||'機器 '+(i+1)),'input:'+d.deviceId))
   source.value=selected
   if(source.selectedIndex<0)source.value=''
@@ -99,7 +101,12 @@ class MonitorPanel{
   else if(this.conflict(p,m,on))error='本番音声とヘッドホンには別々の出力先を選んでください。'
   else if(button.dataset.v&&!p)error='試聴するヘッドホンを選んでください。'
   button.disabled=!!error
-  shell.$('#soundHint').textContent=error||(!this.outputs.length?'利用できる出力機器がありません。':'')
+  const source=shell.$('#analysisSource').value
+  const windows=this.inputs.some(d=>d.deviceId.startsWith('dshow:'))
+  let hint=''
+  if(windows&&(!source||source==='input:default'))hint='既定の入力を使えない場合は、解析入力で機器名に「DirectShow」が付いた項目を選んでください。'
+  else if(this.hasInput===false&&source==='input:default')hint='録音機器を検出できません。Windows の「サウンド → 入力」とマイクのアクセス許可を確認してください。'
+  shell.$('#soundHint').textContent=error||hint||(!this.outputs.length?'利用できる出力機器がありません。':'')
  }
  apply(side){
   if(shell.$('#protect')){

@@ -108,9 +108,19 @@ export type ModuleValueChange =
  | {id:VideoNodeRef,key:'amount',value:number}
  | {id:VideoNodeRef,key:'reset'}
  | {[K in keyof FxSettings]:{id:VideoNodeRef,key:K,value:FxSettings[K]}}[keyof FxSettings]
+export interface MixSlot {
+ key:string
+ deck?:string
+ opacity:number
+ blend:string
+}
 export interface VideoGraph {
+ mixNodes?:boolean
+ autoMix?:string
+ primary?:string
+ disconnected?:string[]
  version:1
- nodes:{id:string,addon:string,name?:string,settings?:Settings,resolution?:'full'|'half'|'auto'}[]
+ nodes:{id:string,addon:string,name?:string,settings?:Settings|{slots:MixSlot[],amount?:number},resolution?:'full'|'half'|'auto'}[]
  links:{from:string,to:string}[]
 }
 export interface VideoFactory {
@@ -166,7 +176,7 @@ export interface PackageCatalog {
  version:1
  packages:{id:string,title:string,version:string,url:string,sha256:string}[]
 }
-export interface DockPanel {id:string,addon:string,settings:Settings,title?:string}
+export interface DockPanel {id:string,addon:string,settings:Settings,title?:string,preview?:boolean}
 export type LayoutNode = {tabs:DockPanel[],active:string} |
  {dir:'x'|'y',ratio:number,first:LayoutNode,second:LayoutNode}
 export interface LayoutAdapter {
@@ -188,7 +198,7 @@ export type ChannelState=Record<string,unknown>
 export interface DeckChannel {
  deck:string
  name:string
- bus:string
+ bus?:string
  slots?:(ClipSlot|null)[]
  state?:ChannelState
 }
@@ -472,6 +482,7 @@ export interface ControllerSDK {
  command(op:'tempo',value:{percent:number,range:6|10|50|100},deck:string):Promise<void>
  command(op:'seek',seconds:number,deck:string):Promise<void>
  command(op:'mix'|'volume'|'transition',value:number):Promise<void>
+ command(op:'mix'|'transition',value:number,node:VideoNodeRef):Promise<void>
  command(op:'fx',value:Partial<LiveState['fx']>):Promise<void>
  command(op:'fx',value:Partial<FxSettings>,node:VideoNodeRef):Promise<void>
  command(op:'moduleValue',value:ModuleValueChange):Promise<void>
@@ -584,7 +595,7 @@ export interface ClipGrid {
  fill(list:ClipSlot[]):void
  placeNext():void
  options:Settings
- data:{rows:Settings[],slots:(ClipSlot|null)[][],master:number,groups:boolean[],cross:number,ab:boolean}
+ data:{rows:Settings[],slots:(ClipSlot|null)[][],master:number,groups:boolean[],cross?:number,ab?:boolean}
  readonly armed:ClipSlot|null
  readonly version:number
  readonly mediaVersion:number

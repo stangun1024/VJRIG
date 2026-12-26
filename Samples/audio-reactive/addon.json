@@ -1,0 +1,20 @@
+{
+  "api": 1,
+  "id": "dock.reactive",
+  "version": "1.0.0",
+  "title": "Audio Reactive",
+  "description": "音量・ピーク・帯域レベルを信号として公開し、任意のFXを動かすSDK作例です。",
+  "kind": "dock",
+  "entry": "./main.mjs",
+  "input": [
+    "state"
+  ],
+  "output": [
+    "commands"
+  ],
+  "behavior": "shared",
+  "service": "reactive",
+  "providers": [
+    "serviceFactory"
+  ]
+}

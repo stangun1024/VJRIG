@@ -83,9 +83,10 @@ export function toolbar(graph){
   '<span id="save">保存済み</span><div class="push"></div>'+
   '<div class="groups" role="group" aria-label="グループミュート"><small>ミュート</small>'+
   [0,1,2].map(i=>{
-   const end=Math.min(graph.inputs.length,3*(i+1))
-   if(!graph.data.channels&&i<2&&end<=i*3)return ''
-   const name=i===2?'背景全体':graph.data.channels?'AB'[i]:(i*3+1)+(end>i*3+1?'–'+end:'')+'段'
+   const routed=graph.data.channels&&!graph.data.channels[0]?.bus
+   const end=routed&&i===1?graph.inputs.length:Math.min(graph.inputs.length,3*(i+1))
+   if((routed||!graph.data.channels)&&i<2&&end<=i*3)return ''
+   const name=i===2?'背景全体':graph.data.channels&&!routed?'AB'[i]:(i*3+1)+(end>i*3+1?'–'+end:'')+'段'
    return '<button data-group="'+i+'" title="'+name+'の映像と本番音声をミュート">'+name+'</button>'
   }).join('')+'</div>'+
   button('live',null,'ロゴ・FX')+button('edit',null,'枠の割り当て編集')+button('unlock',null,'差替確認 ON')+

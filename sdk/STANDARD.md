@@ -1,6 +1,8 @@
 # 標準アドオンを改造する
 
-VJ System v0.1.0 の `Samples/standard` は API 1 の外部パッケージです。[定義一覧](../Samples/standard/addon.json)と[公開ヘルパー](../Samples/standard/sdk.mjs)を含みます。標準の60件を一括で試すことも、1件だけ改造して差し替えることもできます。起動に必要な本体ファイルは編集せず、別の作業フォルダにコピーしてください。
+**機能を追加するときは、[右クリックで追加・取り外しできる独立モジュール](GUIDE.md)を原則とします。** 例えば「ビート検出を追加して」なら、独自IDのパネルを用意します。「テンポパネルに BEAT ボタンを付けて」のように既存UIの変更を明示された場合に、以下の差し替え手順を使います。同じIDを差し替えると、そのパネルを配置済みの別のページやワークスペースにも変更が及びます。
+
+VJ System v0.1.0 の `Samples/standard` は API 1 の外部パッケージです。[定義一覧](../Samples/standard/addon.json)と[公開ヘルパー](../Samples/standard/sdk.mjs)を含みます。標準の58件を一括で試すことも、1件だけ改造して差し替えることもできます。起動に必要な本体ファイルは編集せず、別の作業フォルダにコピーしてください。
 
 ## まずステータス表示だけを変える
 
@@ -17,12 +19,12 @@ VJ System v0.1.0 の `Samples/standard` は API 1 の外部パッケージです
 
 | 種類 | 件数 | 入口と確認ポイント |
 | --- | ---: | --- |
-| dock | 36 | `activate(ctx)`。表示先は `ctx.root`。メニューは `ctx.links.menus`、機器は `ctx.sdk.library.device` と `onDevice` |
+| dock | 35 | `activate(ctx)`。表示先は `ctx.root`。メニューは `ctx.links.menus`、機器は `ctx.sdk.library.device` と `onDevice` |
 | panel | 6 | `activate(sdk,spec)`。共通画面の機能を `sdk.shell` から利用。標準枠の差し替えでは `standard/panels.mjs` と各 create 関数の返り値を維持 |
 | ui | 3 | `activate(sdk)`。独自の画面は `sdk.root` に描画。共通ページを使うときは `sdk.workspace()`。従来画面のパーツは `sdk.consolePanels` |
 | mixer | 2 | `activate(sdk)` で Mixer を返す。チャンネル対応には `channelMixer: true` を宣言。独自モデルには `providers: ["channelModel"]` を追加。可変入力の下限は `minInputs` |
-| video | 5 | `create` を返す。ライブ入力は `liveInput`、MIX の経路を保つ処理は `mixThrough`。FX とブレンドは `frame.liveValue` に追従 |
-| layer | 4 | `draw` または `bindLayers`。映像配線は `layerInput` に `deck` または `video` を指定。手動配線時は draw の第4引数で画像を受け取る |
+| video | 6 | `create` を返す。ライブ入力は `liveInput`、MIX の経路を保つ処理は `mixThrough`。FX とブレンドは `frame.liveValue` に追従 |
+| layer | 2 | `draw` または `bindLayers`。映像配線は `layerInput` に `deck` または `video` を指定。手動配線時は draw の第4引数で画像を受け取る |
 | overlay | 1 | `pip.mjs` のウィンドウ入力。プレビュー対応の video・layer・overlay は `preview: true` を宣言 |
 | output | 3 | 出力用の `program()` と `pixels()`、`videoIO`、`recording`、`onFinishRecording` を利用。状態は `ioStatus()` と `active` から通知 |
 

@@ -1,3 +1,4 @@
+import {triggerSource} from './runtime.mjs'
 const titles={macro:'Macro',step:'Sequencer',ramp:'Timeline'}
 export function activate({root,id,settings,change,links,sdk,signal}){
  id=settings.instance??id
@@ -6,31 +7,29 @@ export function activate({root,id,settings,change,links,sdk,signal}){
  settings=owner.settings
  root.classList.add('automation')
  root.innerHTML='<div class="line"><input aria-label="演出名" maxlength="36" type="text"><button>実行</button><button>停止</button><small>待機</small></div>'+
-  '<div class="line">Trigger<select aria-label="トリガー"><option value="manual">ボタン / MIDI / OSC</option><option value="beat">Beat Generator</option><option value="reactive">Audio Reactive</option></select><label>しきい値 <input aria-label="しきい値" type="number" min="1" max="100"> %</label><button>信号待ち</button></div>'+
+  '<div class="line">Trigger<select aria-label="トリガー"><option value="manual">ボタン / MIDI / OSC</option><option value="beat">Beat Generator</option><option value="signal">任意の信号</option></select><label>signal:<input aria-label="信号名" maxlength="64" placeholder="example.bass" size="14"></label><label>しきい値 <input aria-label="しきい値" type="number" min="1" max="100"> %</label><button>信号待ち</button></div>'+
   '<div class="steps"></div><div class="line"><button>＋ Macro</button><button>＋ Sequencer</button><button>＋ Timeline</button></div><small></small>'
- const [name,threshold]=root.querySelectorAll('input'),source=root.querySelector('select')
+ const [name,signalName,threshold]=root.querySelectorAll('input'),source=root.querySelector('select')
  const [run,stop,arm,...add]=root.querySelectorAll('button'),status=root.querySelector('small')
  const list=root.querySelector('.steps')
  const rows=[]
- name.value=settings.name||'演出 '+id.slice(0,4)
- source.value=settings.trigger||'manual';threshold.value=settings.threshold??50
  run.dataset.control=path
  root.lastElementChild.textContent=path
  function save(){
-   const patch={name:name.value,trigger:source.value,threshold:+threshold.value,length:rows.length}
+   const patch={name:name.value,trigger:source.value,signalName:signalName.value.trim(),threshold:+threshold.value,length:rows.length}
   rows.forEach((row,i)=>patch['row'+i]=JSON.stringify(row))
   for(let i=rows.length;i<settings.length&&i<32;i++)patch['row'+i]=''
   owner.update(patch);change(patch)
  }
  function triggerUI(){
   arm.hidden=source.value==='manual'
-  threshold.parentElement.hidden=source.value!=='reactive'
+  threshold.parentElement.hidden=signalName.parentElement.hidden=source.value!=='signal'
  }
- name.onchange=source.onchange=threshold.onchange=save
+ name.onchange=source.onchange=signalName.onchange=threshold.onchange=save
  stop.onclick=service.stop
  run.onclick=()=>{try{service.start()}catch(e){links.notice(e.message)}}
  arm.onclick=()=>{
-  if(!threshold.checkValidity()||!threshold.value)return links.notice('しきい値は1〜100%です')
+  if(!service.armed&&source.value==='signal'&&(!threshold.checkValidity()||!threshold.value))return links.notice('しきい値は1〜100%です')
   try{service.arm()}catch(e){links.notice(e.message)}
  }
  function draw(){
@@ -86,7 +85,8 @@ export function activate({root,id,settings,change,links,sdk,signal}){
   arm.classList.toggle('on',service.armed);arm.textContent=service.armed?'待受解除':'信号待ち'
   if(!config)return
   name.value=settings.name||'演出 '+id.slice(0,4)
-  source.value=settings.trigger||'manual';threshold.value=settings.threshold??50
+  const trigger=triggerSource(settings)
+  source.value=trigger.mode;signalName.value=trigger.name;threshold.value=settings.threshold??50
   rows.length=0
   for(let i=0;i<settings.length&&i<32;i++){
   try{

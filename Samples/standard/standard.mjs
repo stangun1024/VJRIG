@@ -2,7 +2,7 @@ import {aliasFx} from './sdk.mjs'
 import {captureNodes,item,leaf,split} from './sdk.mjs'
 import {anikura} from './anikura.mjs'
 export const templates={
- defaults:anikura,title:'アニクラ標準',pageName:'通常演奏',startup:true,
+ defaults:anikura,title:'2DECK VDJ',pageName:'通常演奏',startup:true,
  page:{id:'standard',title:'VDJ',fields:{layout:null,pads:'pads',waveform:'wave',effects:'effects'}},
  variants:[{id:'blank',title:'ブランク',pageName:'ページ 1',last:true,build:()=>leaf(item('dock.empty'))}]
 }
@@ -21,7 +21,7 @@ export function standardLayout(sdk){
 
   restored:links=>links.refreshNative(),
   presets:{
-   'アニクラ標準':options=>anikura(sdk,options),
+   [templates.title]:options=>anikura(sdk,options),
    ...(sdk.catalog.some(m=>m.id==='mx.clips')?{'アニクラ・クリップ':()=>{
     const tree=anikura(sdk)
     tree.second=split('x',.56,unit('mx.clips'),leaf(item('dock.browser',{target:'place'})))

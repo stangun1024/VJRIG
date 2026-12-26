@@ -14,8 +14,10 @@ export async function performanceSession(sdk,options){
  const files=new Map()
  const refresh=assets=>assets.forEach(x=>files.set(x.id,x))
  refresh(initial.files)
- const position=()=>crossPosition(data,inputs.length)
- const sync=(move=false)=>sdk.command('matrix.set',{move,rows:mixedRows(data,inputs.length),master:data.master,cross:position()})
+ const routed=!!graph.video?.mixNodes
+ const position=()=>routed?(sdk.routingInfo(sdk.state.graph).fade?data.cross:null):crossPosition(data,inputs.length)
+ if(routed)Object.defineProperty(data,'cross',{value:sdk.state.mix,writable:true,enumerable:false})
+ const sync=(move=false)=>sdk.command('matrix.set',{move,rows:mixedRows(data,inputs.length),master:data.master,cross:routed?null:position()})
  const persist=()=>sdk.signal.aborted?Promise.resolve():sdk.configure(structuredClone({...sdk.state.graph,mixer:graph.mixer,decks:graph.decks,inputs:graph.channels?sdk.state.graph.inputs:inputs,matrixSix:data}))
  await sync()
  if(sdk.state.graph.mixer!==graph.mixer||!graph.channels&&String(sdk.state.graph.inputs)!==String(inputs)||
@@ -59,7 +61,8 @@ export async function performanceSession(sdk,options){
  }
  function update(){
   if(exiting||sdk.state.graph.ui!==graph.ui||sdk.state.graph.mixer!==graph.mixer||inputs.some(d=>!sdk.state.deck[d]))return
-  if(graph.channels&&data.ab&&!pendingMix&&data.cross!==sdk.state.mix){
+  if(routed)data.cross=sdk.state.mix
+  else if(graph.channels&&data.ab&&!pendingMix&&data.cross!==sdk.state.mix){
    data.cross=sdk.state.mix
    save(350)
   }
@@ -86,6 +89,7 @@ export async function performanceSession(sdk,options){
    case 'toA':case 'toB':case 'cross':
     if(position()===null)return
     data.cross=action==='cross'?v:action==='toA'?0:100
+    if(routed)return run(()=>sdk.command('mix',data.cross))
     return mix(200,true)
    case 'volume':rows[i].volume=v;return mix(200)
    case 'opacity':return changeLevel(i,v)
@@ -116,6 +120,7 @@ export async function performanceSession(sdk,options){
    case 'live':return presenter?.toggleDrawer()
    case 'toA':case 'toB':return dispatch(act)
    case 'ab':{
+    if(routed)return sdk.openVideo('program')
     if(!graph.channels&&inputs.length<=3)return
     const toggle=()=>{data.ab=!data.ab;mix(0,true)}
     if(!inputs.some(id=>sdk.state.deck[id].id))return toggle()

@@ -15,7 +15,7 @@ export function activate(ctx){
   if(channel){
    const name=channel.name||'DECK '+inputs[i].toUpperCase()
    el.querySelector('.pick span').textContent=name
-   el.querySelector('.pick').title=inputs[i].toUpperCase()+' · '+name+' · '+channel.bus
+   el.querySelector('.pick').title=inputs[i].toUpperCase()+' · '+name+(channel.bus?' · '+channel.bus:'')
   }
   el.style.setProperty('--tone',colors[i%colors.length])
   el.querySelector('.pick').onclick=()=>matrix.select(i)

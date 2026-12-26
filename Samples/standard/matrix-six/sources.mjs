@@ -18,9 +18,9 @@ export function activate(ctx){
  function paintMonitor(i,a,effective,black){
   const m=monitors[i],file=files.get(a.id)
   const flashing=sdk.board.read('matrix:fx')?.['flash.'+i]&&a.onAir
-  const info=monitorStatus(data,effective,i,a,black,file?.photo,position())
+  const info=monitorStatus(data,effective,i,a,black,file?.photo,sdk.state.graph.video?.mixNodes?null:position())
   const {transport,air,reason}=info,status=flashing?'FLASH':info.status
-  const bus=position()===null?'':(data.channels?({common:'共通',off:'未接続'}[data.channels[i].bus]??data.channels[i].bus):i<3?'A':'B')+' · '
+  const bus=sdk.state.graph.video?.mixNodes||position()===null?'':(data.channels?({common:'共通',off:'未接続'}[data.channels[i].bus]??data.channels[i].bus):i<3?'A':'B')+' · '
   const label=a.id?(a.region?a.region.name+' · ':'')+(file?.name??'素材 '+a.id):'未ロード'
   const title='L'+num(i+1)+'　'+bus+label+'　'+status+' '+transport+(air&&reason?'（MATRIX '+reason+'）':'')
   if(m.el.title===title)return

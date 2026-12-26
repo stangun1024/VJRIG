@@ -13,7 +13,7 @@ section{padding:38px 0;border-top:1px solid #363949}p,ol{max-width:50em;margin:1
 a{color:#a7eede;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:10px 24px}small{font:700 13px/2 "Segoe UI",sans-serif;color:#a8a1ff;letter-spacing:.09em}
 img{display:block;width:100%;border:1px solid #363949;border-radius:6px}code,pre{font:15px/1.6 Consolas,monospace;color:#93ead7;background:#212631;border-radius:4px;overflow-wrap:anywhere}code{padding:2px 5px}pre{padding:16px;overflow:auto}details{margin-top:20px;border-left:3px solid #8276de;padding-left:16px}summary{cursor:pointer;font-weight:bold}footer{border-top:1px solid #363949}
 </style></head>
-<body><header><b><em>VJ</em> SYSTEM</b>Windows x64　 /　 v0.1.0 Developer Preview</header>
+<body><header><b><em>VJ</em> SYSTEM</b>Windows x64　 /　 v0.1.0 Developer Preview 2</header>
 <main>
 <section><small>QUICK START　 /　 15 MIN</small><h1>自分のボタンで、映像を切り替える</h1>
 <p>青いリングと橙の格子を再生し、自分だけの切替パネルを作ります。必要なのはWindows PCとテキストエディター。練習映像は無音です。</p>
@@ -25,7 +25,7 @@ img{display:block;width:100%;border:1px solid #363949;border-radius:6px}code,pre
 <p>ZIP内の bin にある ffmpeg.exe と ffprobe.exe を、VJSystem.cmd と同じ階層にある runtime の下に ffmpeg フォルダを作って入れ、起動します。指定版の2本を照合できた場合のみ手動配置が使われます。FFmpegはGPL v3です。ライセンスとREADMEは元のZIPで確認できます。</p></details>
 </section>
 <section id="play"><small>02　 /　 A + B</small><h2>2本の映像を重ねる</h2>
-<p>初回は「アニクラ標準」の「通常演奏」が開きます。新しいライブラリには無音の映像30本が登録済みです。左下のプレイリストで <b>First Mix</b> を選びます。既存のライブラリを使う場合は「＋ 素材」から Samples → Videos の A-Orbit と B-Grid を追加できます。</p>
+<p>初回は「2DECK VDJ」の「通常演奏」が開きます。新しいライブラリには無音の映像30本が登録済みです。左下のプレイリストで <b>First Mix</b> を選びます。既存のライブラリを使う場合は「＋ 素材」から Samples → Videos の A-Orbit と B-Grid を追加できます。</p>
 <a href="guide/start.png"><img src="guide/start.png" alt="初回画面。中央下のブラウザに映像30本、左下にプレイリストがあります"></a>
 <ol><li>A-Orbit を選び、右下の<b>A にロード</b>を押します。B-Grid を選び、<b>B にロード</b>を押します。</li>
 <li>中央の PROGRAM の下でフェーダーを左右に動かします。左端が青、右端が橙です。中央で両方が見えます。</li>
@@ -43,7 +43,7 @@ img{display:block;width:100%;border:1px solid #363949;border-radius:6px}code,pre
 <pre>makeButton('切替', 'cut')
 makeButton('AUTO', 'auto')</pre>
 <p>完成例は Samples → complete にあります。変化がなければ、登録したコピー先を編集しているか確認し、管理画面で「再読み込み」。自作パネルは「ZIP書き出し」で配布できます。</p>
-<p>標準機能を改造したい場合は、<b>Samples → standard</b> に60件のソースがあります。<a href="sdk/STANDARD.md">改造ガイド</a>を開き、フォルダごとコピーして1件だけ差し替える手順と元に戻す方法を確認してください。</p>
+<p>標準機能を改造したい場合は、<b>Samples → standard</b> に58件のソースがあります。<a href="sdk/STANDARD.md">改造ガイド</a>を開き、フォルダごとコピーして1件だけ差し替える手順と元に戻す方法を確認してください。</p>
 </section>
 <section id="io"><small>04　 /　 CONTROL</small><h2>手元の機材から操作する</h2>
 <h3>MIDIのボタンとつまみ</h3><p>「MIDI」→「MIDI MAP　入出力・特殊操作」→「MIDI IN / OUT を接続」。入力機器と操作対象を選んで「信号を学習」を押します。ボタンをCUT、つまみをクロスフェーダーに割り当て、「割り当てを追加」。演奏画面に戻り、ボタン1回で切り替わるか確認します。反応がなければ「診断」で受信を確認します。</p>

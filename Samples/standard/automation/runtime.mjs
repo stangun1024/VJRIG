@@ -1,24 +1,12 @@
-import {signals} from '../sdk.mjs'
 import {player,compile} from './player.mjs'
-const bands={bass:[20,250],mid:[250,2000],high:[2000,16000]}
-export function level(frame,band){
- if(!frame)return null
- if(band==='volume'||band==='peak')return frame[band]
- const [min,max]=bands[band],scale=frame.fftSize/frame.sampleRate
- let sum=0
- for(let i=Math.ceil(min*scale);i<Math.min(frame.spectrum.length,max*scale);i++)sum+=frame.spectrum[i]**2
- return Math.min(1,Math.sqrt(sum))
-}
 export function pulse(beat,interval,width){
  return (beat/interval)%1<width?1:0
 }
 
 export function generator(sdk,settings,name,emit){
- const audio=name==='reactive'
- let run,release,transform,previous
+ let run,release,previous
  function configure(){
   release?.();release=previous=undefined
-  transform=signals.transform({gain:(settings.amount??10)/10,smoothing:60})
  }
  function publish(value){
   if(value===previous)return
@@ -38,18 +26,19 @@ export function generator(sdk,settings,name,emit){
   if(run)return stop()
   run=new AbortController()
   configure()
-  if(audio){
-   const push=frame=>publish(transform(level(frame,settings.source??'volume')))
-   sdk.audio.subscribe(push,run.signal);push(sdk.audio.read())
-  }else{
-   const tick=()=>publish(pulse(sdk.clock.read().beat,Number(settings.source??1),(settings.amount??30)/100))
-   const timer=setInterval(tick,10)
-   run.signal.addEventListener('abort',()=>clearInterval(timer));tick()
-  }
+  const tick=()=>publish(pulse(sdk.clock.read().beat,Number(settings.source??1),(settings.amount??30)/100))
+  const timer=setInterval(tick,10)
+  run.signal.addEventListener('abort',()=>clearInterval(timer));tick()
  }
  return {toggle,configure,dispose:stop,get running(){return !!run},get value(){return previous}}
 }
 
+// Older workspaces stored the signal name directly in trigger.
+export function triggerSource(settings){
+ const {trigger,signalName}=settings
+ if(!trigger||trigger==='manual'||trigger==='beat')return {mode:trigger||'manual',name:signalName??''}
+ return {mode:'signal',name:trigger==='signal'?signalName??'':trigger}
+}
 export function automation(sdk,settings,id,emit){
  const path='/vj/cmd/plugin/automation/'+id
  let watch,unregister,progress=null
@@ -61,11 +50,17 @@ export function automation(sdk,settings,id,emit){
  function start(){if(sdk.inputReady())play.start(rows())}
  function arm(){
   if(watch)return stop()
+  const {mode,name}=triggerSource(settings)
+  if(mode==='manual')return
+  const key=mode==='beat'?'beat':name
+  const threshold=mode==='beat'?50:settings.threshold??50
+  if(typeof key!=='string'||!/^[a-z][a-z0-9.-]{0,63}$/.test(key))throw Error('信号名は英小文字で始まる英小文字・数字・ハイフン・ピリオドの64文字以内です')
+  if(!Number.isFinite(threshold)||threshold<1||threshold>100)throw Error('しきい値は1〜100%です')
   compile(rows(),sdk.controls)
   watch=new AbortController()
   let first=true,high=false
-  sdk.board.subscribe('signal:'+settings.trigger,s=>{
-   const now=(s?.value??0)>=(settings.trigger==='beat'?.5:(settings.threshold??50)/100)
+  sdk.board.subscribe('signal:'+key,s=>{
+   const now=(s?.value??0)>=threshold/100
    if(!first&&now&&!high&&!play.running)try{start()}catch(e){sdk.notice(e.message)}
    high=now;first=false
   },watch.signal)
