@@ -1,0 +1,40 @@
+{
+  "api": 1,
+  "id": "sample.three",
+  "title": "Three Bus",
+  "version": "1.0.0",
+  "addons": [
+    {
+      "kind": "ui",
+      "id": "sample.three.ui",
+      "title": "Three Bus",
+      "providers": [
+        "templates"
+      ],
+      "entry": "./ui.mjs",
+      "requires": [
+        "sample.three.mix",
+        "deck"
+      ]
+    },
+    {
+      "kind": "mixer",
+      "id": "sample.three.mix",
+      "title": "Three Bus CUT",
+      "input": [
+        "deck",
+        "deck",
+        "deck"
+      ],
+      "output": [
+        "video",
+        "gain"
+      ],
+      "channelMixer": true,
+      "providers": [
+        "channelModel"
+      ],
+      "entry": "./mix.mjs"
+    }
+  ]
+}

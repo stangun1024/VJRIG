@@ -1,0 +1,15 @@
+{
+  "api": 1,
+  "id": "example.complete",
+  "title": "映像切替卓（完成例）",
+  "version": "1.0.0",
+  "kind": "dock",
+  "entry": "./main.mjs",
+  "input": [
+    "state"
+  ],
+  "output": [
+    "controls"
+  ],
+  "multiple": true
+}

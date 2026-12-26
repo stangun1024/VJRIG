@@ -1,0 +1,1742 @@
+{
+  "api": 1,
+  "id": "vj.standard",
+  "title": "VJ System · Standard",
+  "version": "0.1.0",
+  "addons": [
+    {
+      "id": "dock.reactive",
+      "title": "Audio Reactive",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./automation/generator.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "service": "reactive",
+      "providers": [
+        "serviceFactory"
+      ],
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.beat",
+      "title": "Beat Generator",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./automation/generator.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "service": "beat",
+      "providers": [
+        "serviceFactory"
+      ],
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.automation",
+      "title": "Automation",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./automation/panel.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "service": "automation",
+      "providers": [
+        "serviceFactory"
+      ],
+      "behavior": "create",
+      "replaces": true
+    },
+    {
+      "id": "dock.osc",
+      "title": "OSC IN / OUT",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./io/control.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.streamdeck",
+      "title": "Stream Deck",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./io/control.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "video.camera",
+      "title": "Web Camera IN",
+      "kind": "video",
+      "input": [],
+      "output": [
+        "out"
+      ],
+      "commands": [
+        "camera"
+      ],
+      "settings": {},
+      "entry": "./io/input.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "preview": true,
+      "liveInput": true,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "video.spoutin",
+      "title": "Spout IN",
+      "kind": "video",
+      "input": [],
+      "output": [
+        "out"
+      ],
+      "commands": [
+        "spoutin"
+      ],
+      "settings": {},
+      "entry": "./io/input.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "preview": true,
+      "liveInput": true,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "video.ndiin",
+      "title": "NDI IN",
+      "kind": "video",
+      "input": [],
+      "output": [
+        "out"
+      ],
+      "commands": [
+        "ndiin"
+      ],
+      "settings": {},
+      "entry": "./io/input.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "preview": true,
+      "liveInput": true,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.camera",
+      "title": "Web Camera IN",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./io/panel.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.spout",
+      "title": "Spout IN / OUT",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./io/panel.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.ndi",
+      "title": "NDI IN / OUT",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./io/panel.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.recorder",
+      "title": "Recorder",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./io/panel.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.module",
+      "title": "映像処理・レイヤー操作",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/module.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.empty",
+      "title": "空の枠",
+      "kind": "dock",
+      "input": [],
+      "output": [],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/empty.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "local",
+      "replaces": true
+    },
+    {
+      "id": "dock.tempo",
+      "title": "テンポ・MIDI Clock",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/tempo.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.overview",
+      "title": "全デッキ一覧",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/overview.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.folders",
+      "title": "プレイリスト一覧",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/folders.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "local",
+      "replaces": true
+    },
+    {
+      "id": "dock.inspector",
+      "title": "素材詳細",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/inspector.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.cues",
+      "title": "キュー一覧",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/cues.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.program",
+      "title": "PROGRAM モニター",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/program.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.fade",
+      "title": "クロスフェーダー",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/fade.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "views": [
+        "standard",
+        "compact",
+        "matrix.six"
+      ],
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "dock.match",
+      "title": "楽曲連動・素材候補",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/match.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "local",
+      "replaces": true
+    },
+    {
+      "id": "dock.browser",
+      "title": "素材ブラウザ",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/browser.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "local",
+      "replaces": true
+    },
+    {
+      "id": "dock.preview",
+      "title": "映像モニター",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/preview.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.transport",
+      "title": "再生操作",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/transport.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.wave",
+      "title": "波形・シーク",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/wave.mjs",
+      "api": 1,
+      "requires": [
+        "wave"
+      ],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.pads",
+      "title": "ホットキュー",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/pads.mjs",
+      "api": 1,
+      "requires": [
+        "pads"
+      ],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.status",
+      "title": "選択・再生状況",
+      "kind": "dock",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./docks/status.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "dock.channel",
+      "title": "段別ミキサー・FX",
+      "kind": "dock",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [
+        "matrix.set"
+      ],
+      "settings": {},
+      "entry": "./docks/channel.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "managed": true,
+      "views": [
+        "matrix.six"
+      ],
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "compact",
+      "title": "全デッキ一覧",
+      "kind": "ui",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {
+        "deckCount": {
+          "type": "integer",
+          "label": "映像デッキ数",
+          "min": 2,
+          "default": 2
+        },
+        "columns": {
+          "type": "integer",
+          "label": "横に並べる台数",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        },
+        "size": {
+          "type": "select",
+          "label": "プレビューサイズ",
+          "choices": {
+            "small": "小",
+            "medium": "中",
+            "large": "大"
+          },
+          "default": "medium"
+        },
+        "controls": {
+          "type": "boolean",
+          "label": "ロード・再生ボタンを表示",
+          "default": true
+        }
+      },
+      "entry": "./compact.mjs",
+      "api": 1,
+      "requires": [
+        "mixer"
+      ],
+      "multiple": false,
+      "optional": false,
+      "workspace": "overview",
+      "providers": [
+        "templates"
+      ],
+      "description": "全デッキの映像と再生状態を一覧で確認",
+      "replaces": true
+    },
+    {
+      "id": "standard",
+      "title": "標準パフォーマンス",
+      "kind": "ui",
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {
+        "deckCount": {
+          "type": "integer",
+          "label": "映像デッキ数",
+          "min": 2,
+          "default": 2
+        },
+        "left": {
+          "type": "deck",
+          "label": "左の入力",
+          "default": "a"
+        },
+        "right": {
+          "type": "deck",
+          "label": "右の入力",
+          "default": "b"
+        },
+        "pads": {
+          "type": "select",
+          "label": "ホットキュー表示数",
+          "choices": {
+            "0": "表示しない",
+            "4": "4 枠",
+            "8": "8 枠"
+          },
+          "default": "8"
+        },
+        "waveform": {
+          "type": "boolean",
+          "label": "波形を表示",
+          "default": true
+        },
+        "effects": {
+          "type": "boolean",
+          "label": "エフェクトパネルを表示",
+          "default": true
+        },
+        "layout": {
+          "type": "select",
+          "label": "レイアウト",
+          "choices": {
+            "center": "中央に PROGRAM",
+            "left": "左に PROGRAM",
+            "right": "右に PROGRAM"
+          },
+          "default": "center"
+        }
+      },
+      "entry": "./standard.mjs",
+      "api": 1,
+      "requires": [
+        "library",
+        "deck",
+        "monitor",
+        "mixer"
+      ],
+      "multiple": false,
+      "optional": false,
+      "workspace": "standard",
+      "providers": [
+        "templates"
+      ],
+      "description": "左右のデッキとクロスフェーダーで映像を切り替え",
+      "replaces": true
+    },
+    {
+      "id": "library",
+      "title": "素材ブラウザー",
+      "kind": "panel",
+      "input": [
+        "library"
+      ],
+      "output": [
+        "controls"
+      ],
+      "commands": [
+        "load",
+        "save"
+      ],
+      "settings": {},
+      "entry": "./standard/panels.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "local",
+      "replaces": true
+    },
+    {
+      "id": "deck",
+      "title": "映像デッキ",
+      "kind": "panel",
+      "input": [
+        "deck"
+      ],
+      "output": [
+        "controls"
+      ],
+      "commands": [
+        "play",
+        "seek",
+        "tempo",
+        "loop",
+        "lock"
+      ],
+      "settings": {},
+      "entry": "./standard/panels.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "monitor",
+      "title": "ヘッドホン・本番音声",
+      "kind": "panel",
+      "input": [
+        "audio"
+      ],
+      "output": [
+        "controls"
+      ],
+      "commands": [
+        "audio",
+        "listen",
+        "volume"
+      ],
+      "settings": {},
+      "entry": "./standard/panels.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "pads",
+      "title": "ホットキュー",
+      "kind": "panel",
+      "input": [
+        "cue"
+      ],
+      "output": [
+        "controls"
+      ],
+      "commands": [
+        "play",
+        "save"
+      ],
+      "settings": {},
+      "entry": "./standard/panels.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": true,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "wave",
+      "title": "波形表示",
+      "kind": "panel",
+      "input": [
+        "waveform"
+      ],
+      "output": [
+        "controls"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./standard/panels.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": true,
+      "behavior": "reference",
+      "replaces": true
+    },
+    {
+      "id": "midi",
+      "title": "MIDI コントローラー",
+      "kind": "panel",
+      "input": [
+        "midi"
+      ],
+      "output": [
+        "controls"
+      ],
+      "commands": [
+        "play",
+        "mix",
+        "listen",
+        "transition"
+      ],
+      "settings": {},
+      "entry": "./standard/panels.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": true,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "mixer",
+      "title": "クロスフェーダー",
+      "kind": "mixer",
+      "input": [
+        "deck",
+        "deck"
+      ],
+      "output": [
+        "video",
+        "gain"
+      ],
+      "commands": [
+        "mix",
+        "transition"
+      ],
+      "settings": {
+        "duration": {
+          "type": "select",
+          "label": "AUTO の初期時間",
+          "default": "1000",
+          "choices": {
+            "500": "0.5 秒",
+            "1000": "1 秒",
+            "2000": "2 秒",
+            "4000": "4 秒"
+          }
+        }
+      },
+      "entry": "./mixer.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "channelMixer": true,
+      "providers": [
+        "channelModel"
+      ],
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "picture",
+      "title": "映像レイヤー",
+      "kind": "layer",
+      "input": [
+        "deck"
+      ],
+      "output": [
+        "video"
+      ],
+      "commands": [],
+      "settings": {
+        "deck": {
+          "type": "deck",
+          "label": "映像デッキ"
+        },
+        "x": {
+          "type": "number",
+          "label": "X",
+          "default": 1248
+        },
+        "y": {
+          "type": "number",
+          "label": "Y",
+          "default": 36
+        },
+        "width": {
+          "type": "number",
+          "label": "幅",
+          "min": 1,
+          "default": 636
+        },
+        "height": {
+          "type": "number",
+          "label": "高さ",
+          "min": 1,
+          "default": 358
+        },
+        "opacity": "%"
+      },
+      "entry": "./picture.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "preview": true,
+      "layerInput": "deck",
+      "behavior": "create",
+      "replaces": true
+    },
+    {
+      "id": "branch",
+      "title": "映像分岐FX",
+      "kind": "layer",
+      "input": [
+        "deck"
+      ],
+      "output": [
+        "video"
+      ],
+      "commands": [],
+      "settings": {
+        "deck": {
+          "type": "deck",
+          "label": "映像デッキ"
+        },
+        "filter": {
+          "type": "select",
+          "label": "加工",
+          "default": "mono",
+          "choices": {
+            "mono": "モノクロ",
+            "invert": "色反転",
+            "sepia": "セピア"
+          },
+          "help": "同じデッキと加工を選ぶと、加工した映像を共有します。"
+        },
+        "x": {
+          "type": "integer",
+          "label": "左端 X",
+          "default": 1248
+        },
+        "y": {
+          "type": "integer",
+          "label": "上端 Y",
+          "default": 36
+        },
+        "width": {
+          "type": "integer",
+          "label": "幅",
+          "min": 1,
+          "default": 640
+        },
+        "height": {
+          "type": "integer",
+          "label": "高さ",
+          "min": 1,
+          "default": 360
+        },
+        "opacity": {
+          "type": "number",
+          "label": "不透明度（%）",
+          "min": 0,
+          "max": 100,
+          "default": 100
+        },
+        "reactive": {
+          "type": "boolean",
+          "label": "音量に合わせて不透明度を変える",
+          "help": "音声設定の解析音量を使います。解析停止中は透明になります。"
+        },
+        "gain": {
+          "type": "number",
+          "label": "音量感度（倍）",
+          "min": 0,
+          "max": 20,
+          "step": 0.1,
+          "default": 1
+        },
+        "curve": {
+          "type": "number",
+          "label": "反応カーブ（1で直線）",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "default": 1
+        },
+        "invertLevel": {
+          "type": "boolean",
+          "label": "音量の反応を反転"
+        },
+        "smoothing": {
+          "type": "integer",
+          "label": "反応を滑らかにする（ms）",
+          "min": 0,
+          "max": 5000,
+          "default": 0
+        }
+      },
+      "entry": "./branch.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "preview": true,
+      "layerInput": "deck",
+      "behavior": "connect",
+      "replaces": true
+    },
+    {
+      "id": "text",
+      "title": "テキスト",
+      "kind": "layer",
+      "input": [
+        "text"
+      ],
+      "output": [
+        "video"
+      ],
+      "commands": [],
+      "settings": {
+        "caption": {
+          "type": "text",
+          "label": "テキスト",
+          "required": true
+        },
+        "x": {
+          "type": "number",
+          "label": "X",
+          "default": 960
+        },
+        "y": {
+          "type": "number",
+          "label": "Y",
+          "default": 964
+        },
+        "size": {
+          "type": "number",
+          "label": "文字サイズ",
+          "min": 1,
+          "default": 72
+        },
+        "opacity": {
+          "type": "number",
+          "label": "不透明度（%）",
+          "min": 0,
+          "max": 100,
+          "default": 90
+        }
+      },
+      "entry": "./text.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "preview": true,
+      "behavior": "create",
+      "replaces": true
+    },
+    {
+      "id": "route",
+      "title": "配線レイヤー",
+      "kind": "layer",
+      "input": [
+        "video"
+      ],
+      "output": [
+        "video"
+      ],
+      "commands": [],
+      "settings": {
+        "x": {
+          "type": "integer",
+          "label": "左端 X",
+          "default": 0
+        },
+        "y": {
+          "type": "integer",
+          "label": "上端 Y",
+          "default": 0
+        },
+        "width": {
+          "type": "integer",
+          "label": "幅",
+          "min": 1,
+          "default": 640
+        },
+        "height": {
+          "type": "integer",
+          "label": "高さ",
+          "min": 1,
+          "default": 360
+        },
+        "opacity": {
+          "type": "number",
+          "label": "不透明度（%）",
+          "min": 0,
+          "max": 100,
+          "default": 100
+        }
+      },
+      "entry": "./video.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "preview": true,
+      "layerInput": "video",
+      "behavior": "create",
+      "replaces": true
+    },
+    {
+      "id": "video.fx",
+      "title": "FX",
+      "kind": "video",
+      "input": [
+        "in"
+      ],
+      "output": [
+        "out"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./effects.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "preview": true,
+      "mixThrough": true,
+      "behavior": "connect",
+      "replaces": true
+    },
+    {
+      "id": "video.blend",
+      "title": "2映像の合成",
+      "kind": "video",
+      "input": [
+        "in",
+        "over"
+      ],
+      "output": [
+        "out"
+      ],
+      "commands": [],
+      "settings": {},
+      "entry": "./video.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": true,
+      "optional": false,
+      "preview": true,
+      "behavior": "connect",
+      "replaces": true
+    },
+    {
+      "id": "pip",
+      "title": "ウィンドウ入力",
+      "kind": "overlay",
+      "input": [
+        "window"
+      ],
+      "output": [
+        "video"
+      ],
+      "commands": [
+        "pickWindow",
+        "endPip"
+      ],
+      "settings": {},
+      "entry": "./pip.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": true,
+      "preview": true,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "recorder",
+      "title": "Recorder 録画",
+      "kind": "output",
+      "input": [
+        "program"
+      ],
+      "output": [
+        "file"
+      ],
+      "commands": [
+        "recorder"
+      ],
+      "settings": {},
+      "entry": "./io/recorder.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "ndiout",
+      "title": "NDI 送信",
+      "kind": "output",
+      "input": [
+        "program"
+      ],
+      "output": [
+        "ndi"
+      ],
+      "commands": [
+        "ndiout"
+      ],
+      "settings": {},
+      "entry": "./spout.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": false,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "id": "spout",
+      "title": "Spout 送信",
+      "kind": "output",
+      "input": [
+        "program"
+      ],
+      "output": [
+        "spout"
+      ],
+      "commands": [
+        "spout"
+      ],
+      "settings": {},
+      "entry": "./spout.mjs",
+      "api": 1,
+      "requires": [],
+      "multiple": false,
+      "optional": true,
+      "behavior": "shared",
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "mx.toolbar",
+      "title": "MATRIX 操作バー",
+      "kind": "dock",
+      "behavior": "shared",
+      "managed": true,
+      "clips": false,
+      "entry": "./matrix-six/toolbar.mjs",
+      "views": [
+        "matrix.six"
+      ],
+      "requires": [
+        "matrix.composite"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "mx.sources",
+      "title": "入力モニター",
+      "kind": "dock",
+      "behavior": "reference",
+      "managed": true,
+      "clips": false,
+      "entry": "./matrix-six/sources.mjs",
+      "views": [
+        "standard",
+        "matrix.six"
+      ],
+      "requires": [],
+      "providers": [
+        "grid"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "mx.mixer",
+      "title": "レイヤーミキサー",
+      "kind": "dock",
+      "behavior": "shared",
+      "managed": true,
+      "clips": false,
+      "entry": "./matrix-six/layers.mjs",
+      "views": [
+        "matrix.six"
+      ],
+      "requires": [
+        "matrix.composite"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "mx.clips",
+      "title": "クリップマトリクス",
+      "kind": "dock",
+      "behavior": "shared",
+      "managed": true,
+      "clips": true,
+      "entry": "./matrix-six/clips.mjs",
+      "views": [
+        "standard",
+        "matrix.six"
+      ],
+      "requires": [],
+      "providers": [
+        "grid"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "mx.output",
+      "title": "PROGRAM · MATRIX",
+      "kind": "dock",
+      "behavior": "reference",
+      "managed": true,
+      "clips": false,
+      "entry": "./matrix-six/output.mjs",
+      "views": [
+        "standard",
+        "matrix.six"
+      ],
+      "requires": [],
+      "providers": [
+        "grid"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "mx.cross",
+      "title": "グループ A/B",
+      "kind": "dock",
+      "behavior": "shared",
+      "managed": true,
+      "clips": false,
+      "entry": "./matrix-six/cross.mjs",
+      "views": [
+        "matrix.six"
+      ],
+      "requires": [
+        "matrix.composite"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "mx.detail",
+      "title": "選択段・FX",
+      "kind": "dock",
+      "behavior": "reference",
+      "managed": true,
+      "clips": false,
+      "entry": "./matrix-six/detail.mjs",
+      "views": [
+        "matrix.six"
+      ],
+      "requires": [
+        "matrix.composite"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "mx.browser",
+      "title": "4バンク素材トレイ",
+      "kind": "dock",
+      "behavior": "local",
+      "managed": true,
+      "clips": false,
+      "entry": "./matrix-six/tray.mjs",
+      "views": [
+        "standard",
+        "matrix.six"
+      ],
+      "requires": [],
+      "providers": [
+        "grid"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "commands": [],
+      "settings": {},
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "matrix.logo",
+      "title": "ロゴ送出",
+      "kind": "dock",
+      "managed": true,
+      "entry": "./matrix-six/logo.mjs",
+      "views": [
+        "matrix.six"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "requires": [
+        "matrix.composite"
+      ],
+      "commands": [],
+      "settings": {},
+      "behavior": "local",
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": true,
+      "id": "matrix.punch",
+      "title": "ホールドFX・一時表示",
+      "kind": "dock",
+      "managed": true,
+      "entry": "./matrix-six/punch.mjs",
+      "views": [
+        "matrix.six"
+      ],
+      "input": [
+        "state",
+        "library"
+      ],
+      "output": [
+        "commands"
+      ],
+      "requires": [
+        "matrix.composite"
+      ],
+      "commands": [],
+      "settings": {},
+      "behavior": "local",
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": false,
+      "id": "matrix.six",
+      "title": "MATRIX 6",
+      "workspace": "clips",
+      "providers": [
+        "templates",
+        "sessionPresenter"
+      ],
+      "kind": "ui",
+      "entry": "./matrix-six/ui.mjs",
+      "input": [
+        "state",
+        "library",
+        "midi"
+      ],
+      "output": [
+        "commands"
+      ],
+      "requires": [
+        "matrix.composite"
+      ],
+      "commands": [
+        "load",
+        "play",
+        "seek",
+        "loop",
+        "tempo",
+        "fx",
+        "project",
+        "matrix.set",
+        "matrix.logo",
+        "matrix.hold"
+      ],
+      "description": "ワークスペースの映像をA/B合成。独立したロゴ送出、ホールドFX、各段の一時表示に対応",
+      "settings": {
+        "layerCount": {
+          "type": "integer",
+          "label": "レイヤー数",
+          "min": 1,
+          "max": 6,
+          "default": 6
+        },
+        "columns": {
+          "type": "integer",
+          "label": "カラム数",
+          "min": 1,
+          "max": 12,
+          "default": 6
+        },
+        "blend": {
+          "type": "select",
+          "label": "初期ブレンド",
+          "choices": {
+            "source-over": "Normal",
+            "screen": "Screen",
+            "lighter": "Add",
+            "multiply": "Multiply",
+            "lighten": "Lighten",
+            "difference": "Difference",
+            "overlay": "Overlay"
+          },
+          "default": "source-over"
+        },
+        "backgroundKeys": {
+          "type": "boolean",
+          "label": "クリップ非表示時も数字キーで列を再生",
+          "default": false
+        },
+        "backgroundMidi": {
+          "type": "boolean",
+          "label": "クリップ非表示時も MIDI で列・枠を再生",
+          "default": false
+        },
+        "trigger": {
+          "type": "boolean",
+          "label": "列の一括再生を有効にする",
+          "default": true
+        },
+        "replace": {
+          "type": "select",
+          "label": "出力中のクリップ差し替え",
+          "choices": {
+            "inherit": "再生設定に従う",
+            "ask": "毎回確認",
+            "direct": "すぐに再生"
+          },
+          "default": "inherit"
+        }
+      },
+      "replaces": true
+    },
+    {
+      "api": 1,
+      "optional": false,
+      "multiple": false,
+      "id": "matrix.composite",
+      "title": "MATRIX 6 · Layers",
+      "kind": "mixer",
+      "entry": "./matrix-six/mixer.mjs",
+      "input": [
+        "deck",
+        "deck",
+        "deck",
+        "deck",
+        "deck",
+        "deck"
+      ],
+      "output": [
+        "video",
+        "gain"
+      ],
+      "requires": [],
+      "commands": [
+        "matrix.set",
+        "matrix.logo",
+        "matrix.hold"
+      ],
+      "minInputs": 1,
+      "settings": {},
+      "behavior": "shared",
+      "replaces": true
+    }
+  ]
+}

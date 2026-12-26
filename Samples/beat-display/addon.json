@@ -1,0 +1,32 @@
+{
+  "api": 1,
+  "id": "example.beat-display",
+  "title": "BPM・拍カウンター",
+  "version": "1.1.0",
+  "description": "共通クロックの BPM と小節内の拍を表示します。",
+  "kind": "dock",
+  "entry": "./main.mjs",
+  "input": ["clock"],
+  "output": [],
+  "multiple": true,
+  "settings": {
+    "decimals": {
+      "group": "BPM 表示", "label": "小数点以下の桁数",
+      "type": "integer", "min": 0, "max": 2, "default": 1,
+      "help": "0 にすると整数で表示します。テンポは変わりません。"
+    },
+    "fontSize": {
+      "group": "BPM 表示", "label": "文字サイズ（px）",
+      "type": "integer", "min": 12, "max": 64, "default": 22
+    },
+    "showGauge": {
+      "group": "拍ゲージ", "label": "拍ゲージを表示する",
+      "type": "boolean", "default": true
+    },
+    "gaugeColor": {
+      "group": "拍ゲージ", "label": "ゲージの色", "type": "select",
+      "choices": {"mint": "ミント", "violet": "バイオレット", "amber": "アンバー"},
+      "default": "mint"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最初の15分 ｜ VJ System v0.1.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111319;color:#eff2f7;font:16px/1.9 "Yu Gothic UI",Meiryo,sans-serif}
+main,header,footer{max-width:1080px;margin:auto;padding:0 5vw}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:26px;color:#b8c0d0;font-size:13px}
+header b{font:900 19px/1 Arial;letter-spacing:.05em;color:#fff}em{font-style:normal;color:#9b90fb}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.3;letter-spacing:.01em;margin:18px 0}h2{font-size:25px;line-height:1.5;margin:5px 0 18px}h3{margin-bottom:4px}
+section{padding:38px 0;border-top:1px solid #363949}p,ol{max-width:50em;margin:10px 0 18px;color:#c7ccd8}li{padding:4px}b,strong{color:white}
+a{color:#a7eede;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:10px 24px}small{font:700 13px/2 "Segoe UI",sans-serif;color:#a8a1ff;letter-spacing:.09em}
+img{display:block;width:100%;border:1px solid #363949;border-radius:6px}code,pre{font:15px/1.6 Consolas,monospace;color:#93ead7;background:#212631;border-radius:4px;overflow-wrap:anywhere}code{padding:2px 5px}pre{padding:16px;overflow:auto}details{margin-top:20px;border-left:3px solid #8276de;padding-left:16px}summary{cursor:pointer;font-weight:bold}footer{border-top:1px solid #363949}
+</style></head>
+<body><header><b><em>VJ</em> SYSTEM</b>Windows x64　 /　 v0.1.0 Developer Preview</header>
+<main>
+<section><small>QUICK START　 /　 15 MIN</small><h1>自分のボタンで、映像を切り替える</h1>
+<p>青いリングと橙の格子を再生し、自分だけの切替パネルを作ります。必要なのはWindows PCとテキストエディター。練習映像は無音です。</p>
+<nav><a href="#launch">起動する</a><a href="#play">映像を出す</a><a href="#make">パネルを作る</a><a href="#io">機材をつなぐ</a><a href="#help">困ったとき</a></nav></section>
+<section id="launch"><small>01　 /　 SETUP</small><h2>ZIPをすべて展開する</h2>
+<p>書き込み可能な場所に展開し、<b>VJSystem.cmd</b> をダブルクリックします。初回は「取得して起動」を選びます。GitHubのGyan配布ページからFFmpegとFFprobe（約111 MB）を取得し、SHA-256を照合します。通常は次回からオフラインで起動できます。</p>
+<details><summary>オフラインでの手動配置・取得に失敗した場合</summary>
+<p>別のPCで <a href="https://github.com/GyanD/codexffmpeg/releases/download/9.0.1/ffmpeg-9.0.1-essentials_build.zip">FFmpeg 9.0.1 essentials ZIP</a> を取得します。配布元のZIPのSHA-256は <code>fec81ae03971d9dd4be3ebe02e263bd2ec1d789483f931bdba5f5715e65da2e9</code> です。</p>
+<p>ZIP内の bin にある ffmpeg.exe と ffprobe.exe を、VJSystem.cmd と同じ階層にある runtime の下に ffmpeg フォルダを作って入れ、起動します。指定版の2本を照合できた場合のみ手動配置が使われます。FFmpegはGPL v3です。ライセンスとREADMEは元のZIPで確認できます。</p></details>
+</section>
+<section id="play"><small>02　 /　 A + B</small><h2>2本の映像を重ねる</h2>
+<p>初回は「アニクラ標準」の「通常演奏」が開きます。新しいライブラリには無音の映像30本が登録済みです。左下のプレイリストで <b>First Mix</b> を選びます。既存のライブラリを使う場合は「＋ 素材」から Samples → Videos の A-Orbit と B-Grid を追加できます。</p>
+<a href="guide/start.png"><img src="guide/start.png" alt="初回画面。中央下のブラウザに映像30本、左下にプレイリストがあります"></a>
+<ol><li>A-Orbit を選び、右下の<b>A にロード</b>を押します。B-Grid を選び、<b>B にロード</b>を押します。</li>
+<li>中央の PROGRAM の下でフェーダーを左右に動かします。左端が青、右端が橙です。中央で両方が見えます。</li>
+<li><b>CUT</b> で一瞬、<b>AUTO</b> で時間をかけて反対側に切り替えます。</li></ol>
+<a href="guide/mix.png"><img src="guide/mix.png" alt="Aに青いリング、Bに橙の格子をロードした画面"></a></section>
+<section><h2>PHASE 28 を重ねてみる</h2>
+<p>テストトーン8本、白黒マスク8本、オーバーレイFX 8本、3Dモデルの映像4本を収録。全28本が8秒ループで、120 BPM の16拍分です。<b>ノイズ、稲妻、レーザーなどには強い明滅があります。</b></p>
+<p>MATRIX で下の段に3D映像を選び、上の段に白黒マスクを載せて Multiply にするか、光の素材を載せて Screen や Add にしてみましょう。素材管理では「粒子」「青」などのタグを使って絞り込めます。</p></section>
+<section id="make"><small>03　 /　 ADD-ON API 1</small><h2>CUTボタンを改造する</h2>
+<ol><li>Samples の <b>switcher</b> フォルダを作業場所にコピーします。addon.json を開き、id を <code>mydesk.switcher</code>、title を <code>私の切替卓</code> に変更し、UTF-8で保存します。</li>
+<li>「アドオン」→「アドオン管理」→「開発フォルダを登録」でコピー先を選び、導入後に<b>自動反映</b>をオンにします。アドオンは本体と同じ権限で動きます。信頼できるコードだけを導入してください。</li>
+<li>パフォーマンスに戻って「ページ編集」を押し、左上のデッキAの映像を選びます。「追加するパネル」で私の切替卓、位置に「下」を指定し、「＋ 追加」→「保存・ロック」。</li></ol>
+<a href="guide/edit.png"><img src="guide/edit.png" alt="左上の映像の下に私の切替卓を追加した編集画面"></a>
+<p>main.mjs 内の <code>makeButton('CUT', 'cut')</code> を次の2行に変え、保存します。新しい「切替」と「AUTO」を押し、映像とA/Bの比率が変わったら成功です。</p>
+<pre>makeButton('切替', 'cut')
+makeButton('AUTO', 'auto')</pre>
+<p>完成例は Samples → complete にあります。変化がなければ、登録したコピー先を編集しているか確認し、管理画面で「再読み込み」。自作パネルは「ZIP書き出し」で配布できます。</p>
+<p>標準機能を改造したい場合は、<b>Samples → standard</b> に60件のソースがあります。<a href="sdk/STANDARD.md">改造ガイド</a>を開き、フォルダごとコピーして1件だけ差し替える手順と元に戻す方法を確認してください。</p>
+</section>
+<section id="io"><small>04　 /　 CONTROL</small><h2>手元の機材から操作する</h2>
+<h3>MIDIのボタンとつまみ</h3><p>「MIDI」→「MIDI MAP　入出力・特殊操作」→「MIDI IN / OUT を接続」。入力機器と操作対象を選んで「信号を学習」を押します。ボタンをCUT、つまみをクロスフェーダーに割り当て、「割り当てを追加」。演奏画面に戻り、ボタン1回で切り替わるか確認します。反応がなければ「診断」で受信を確認します。</p>
+<h3>機材がなくても試せるOSC</h3>
+<p>ページの「＋」→「空で作成」で「OSC IN / OUT」を追加して保存します。相手は127.0.0.1、INは9000、OUTは9001で「接続」。Python 3.10以上があれば、展開先でターミナルを開いて実行します。</p>
+<pre>python Samples/osc.py</pre>
+<p>25%、75%の返信が表示されたら、15秒以内に通常演奏ページのフェーダーを動かします。返信がなければINとOUTの向きを確認してください。終了時はOSCパネルで切断します。</p>
+<p>LEDへの状態出力や楽曲ツールとの接続は <a href="sdk/GUIDE.md">sdk/GUIDE.md</a> をテキストエディターで開いてください。</p></section>
+<section id="help"><small>05　 /　 RECOVERY</small><h2>起動しないとき</h2>
+<p>アプリを終了して <b>SafeMode.cmd</b> を開き、直前に変更したアドオンを無効にします。セーフモードを閉じて通常起動します。バックアップと復元は <a href="RECOVERY.md">RECOVERY.md</a> を確認してください。初回の取得に失敗した場合は <a href="#launch">手動配置</a> を使えます。</p>
+<p>この版は自宅での試用向けです。別PC、実機によるMIDIや外部機器との接続、初めての方の所要時間は未検証です。大切なデータは先にバックアップしてください。</p>
+</section>
+</main><footer>STANGUN　 /　 <a href="LICENSE.txt">利用条件</a><a href="#launch">先頭に戻る ↑</a></footer></body></html>
