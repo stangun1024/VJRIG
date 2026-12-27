@@ -1,8 +1,9 @@
 # 変更履歴
 
-## 製品名と配布先の変更
+## v0.1.0 Developer Preview 5
 
-**VJ System は VJRIG に改名しました。** 現在配布中の Developer Preview 4 は旧名のままです。ZIP 内の **VJSystem.cmd** から起動してください。今回の改名に伴う再インストールやデータ移行は不要です。
+- VJ System は VJRIG に改名しました。旧版を終了してデータをバックアップし、新しいフォルダに展開して **VJRIG.cmd** を起動してください。素材ライブラリ、キュー、卓の保存先は従来と同じです。OBS の「VJ System PROGRAM」、Spout・NDI の「VJ System」、Codex の登録名 `vjsystem` も引き続き使えます。
+- 設定の「アプリの更新」から GitHub の配布版を確認できます。Preview 4 からは新しい ZIP を手動で取得してください。
 
 ## v0.1.0 Developer Preview 4
 
