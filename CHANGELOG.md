@@ -1,5 +1,11 @@
 # 変更履歴
 
+## v0.1.0 Developer Preview 4
+
+- PV の [Video Spectrum](Samples/video-spectrum/README.md) を登録済み外部アドオンとして追加しました。初期レイアウトや既存環境は変更しません。[手動導入用 ZIP](Samples/video-spectrum.zip) とソースも同梱しています。
+- MCP サーバーと、展開先専用の Codex 設定を作る `Setup-Codex.cmd` を追加しました。[接続手順](sdk/CODEX.md)に沿って、素材の検索や配置変更を依頼できます。初期設定では、変更は VJ System 上で確認してから保存します。
+- [紹介動画（70秒・音あり）](https://raw.githubusercontent.com/stangun1024/VJSystem-Releases/main/preview.mp4)と初回ガイドを更新しました。
+
 ## v0.1.0 Developer Preview 3
 
 - MATRIX 6 の LAYERS で MIX または A/B MIX を選び、入力ごとに不透明度、ミュート、ソロを操作できます。MIX の入力は矢印で重なり順を変更できます。

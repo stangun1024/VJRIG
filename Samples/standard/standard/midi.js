@@ -11,15 +11,16 @@ function midiInput(event){
  const msg=sdk.midi.decode(event)
  if(!msg)return
  const {standard:code,value,cc,down}=msg
+ const bound=key=>shell.db.midiBindings[midiBindingKey(key)]===code
  const ready=shell.performanceInputReady()
  if(!down)heldCC.delete(code)
- if(ready&&cc&&shell.db.midiBindings[midiBindingKey('fade')]===code){
+ if(ready&&cc&&bound('fade')){
   shell.setMix(value*100/127);return
  }
- if(ready&&cc&&shell.db.midiBindings[midiBindingKey('phones')]===code){
+ if(ready&&cc&&bound('phones')){
   shell.audioMixer.volume(value*100/127);
   clearTimeout(shell.phonesSave);
-  shell.phonesSave=setTimeout(shell.save,350);return
+  shell.phonesSave=setTimeout(()=>shell.save([]),350);return
  }
  if(cc){
   if(value<64){heldCC.delete(code);return}
@@ -33,13 +34,13 @@ function midiInput(event){
    shell.$('#midiHint').textContent=code+' は '+JSON.parse(conflict[0])[1].toUpperCase()+' に割り当て済みです。別の入力を押してください。';
    return;
   }
-  shell.db.midiBindings[midiBindingKey(learning)]=code;
-  shell.save();learnMidi(null);
+  const midiBindings={...shell.db.midiBindings,[midiBindingKey(learning)]:code}
+  if(shell.commitSettings({midiBindings}))learnMidi(null)
   return;
  }
  if(!ready)return;
  for(const control of ['cut','auto','black',...shell.D.flatMap(d=>['play'+d.toUpperCase(),'cue'+d.toUpperCase()])]){
-  if(shell.db.midiBindings[midiBindingKey(control)]===code){
+  if(bound(control)){
    if(control.startsWith('cue'))shell.audioMixer.toggle(control.slice(3).toLowerCase());
    else if(control.startsWith('play'))shell.command('play',control.slice(4).toLowerCase());
    else shell.command(control);
@@ -48,11 +49,11 @@ function midiInput(event){
  }
  if(!window.hotCue)return
  for(const side of shell.D)for(let i=1;i<=8;i++){
-  if(shell.db.midiBindings[midiBindingKey('pad'+side+i)]===code){
+  if(bound('pad'+side+i)){
    const c=shell.file(shell.deck[side].id).cues.find(c=>c.slot===i);
    if(c)shell.play(side,c);else shell.hotCue(side,i);return
   }
-  if(shell.db.midiBindings[midiBindingKey(side+i)]===code){shell.clearPad(side,i);return}
+  if(bound(side+i)){shell.clearPad(side,i);return}
  }
 }
 function midiStatus(){
@@ -112,8 +113,9 @@ function learnMidi(pad){
  }).join('')+'</div>').join('');
 }
 function clearMidi(pad){
- delete shell.db.midiBindings[midiBindingKey(pad)];
- shell.save();learnMidi(null);
+ const midiBindings={...shell.db.midiBindings}
+ delete midiBindings[midiBindingKey(pad)]
+ if(shell.commitSettings({midiBindings}))learnMidi(null)
 }
 shell.$('#modal').addEventListener('close',()=>{learning=null});
 document.addEventListener('change',event=>{

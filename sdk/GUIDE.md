@@ -37,6 +37,8 @@
 
 ## 作例を選ぶ
 
+PV の [Video Spectrum](../Samples/video-spectrum/README.md) は登録済み外部アドオンの作例です。[定義](../Samples/video-spectrum/addon.json)で映像ノードと操作パネルをまとめ、[パネル](../Samples/video-spectrum/panel.mjs)が共有サービス経由で設定を送り、[マスク](../Samples/video-spectrum/mask.mjs)が帯域ごとに映像を描きます。改造はコピー先で行い、同じ ID の更新は全ワークスペースに反映される点に注意してください。
+
 最初の作例は「映像切替卓」です。初期構成「2DECK VDJ」で A と B に違う映像をロードしておきます。パネル制作にはテキストエディターだけを使います。型を参照したい場合は [renderer.ts](renderer.ts) の DockContext と ControllerSDK を開いてください。
 
 音量を使った演出は [Audio Reactive の作例](../Samples/audio-reactive/main.mjs) を参考にしてください。アドオン管理で [作例のZIP](../Samples/audio-reactive.zip) を導入して再起動し、音声設定で解析入力を選びます。Audio Reactive パネルで変調先を選んで「開始」を押すと、音量や帯域ごとの強さに合わせて FX が変わります。Automation の「任意の信号」に `reactive` と入力すると、しきい値に達したときに演出を実行できます。

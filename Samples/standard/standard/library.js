@@ -1,3 +1,4 @@
+import {normalizeSearch,searchQuery} from '../sdk.mjs'
 export function create(sdk,shell){
 shell.syncFolders(shell.initial.folders);shell.bindFolders()
 const librarySources=[['all','Library','すべての素材'],['fav','Star','お気に入り'],['history','History','最近使用した素材']]
@@ -21,15 +22,20 @@ function drawFolders(){
   librarySources.map(row).join('')+shell.customFolders()+tags+'<div class="sub">ステータス</div>'+libraryStatuses.map(row).join('')+
   '<button class="add" data-act="add">'+shell.icon('Plus')+'素材を追加</button><button data-act="scan">'+shell.icon('FolderOpen')+'保存場所を再照合</button>';
 }
-function match(x){
+function match(x,query){
  if(shell.page==='library'&&!shell.libraryTags.matches(x))return false
- const fields=[x.name,x.file,...x.tags,...shell.cues(x).map(c=>c.name),shell.db.mods.scene?x.scenes.map(s=>s.name).join(' '):''].join(' ').normalize('NFKC').toLowerCase();
- const terms=shell.$('#search').value.normalize('NFKC').toLowerCase().trim().split(/\s+/);
- return inFolder(x,shell.folder)&&terms.every(t=>fields.includes(t))&&(!shell.filter||shell.filter==='online'&&!x.offline||shell.filter==='candidate'&&shell.db.mods.detect&&x.cues.some(c=>!c.approved)||shell.filter==='short'&&x.len<=90||shell.filter==='scene'&&shell.db.mods.scene&&x.scenes.length)
+ if(!inFolder(x,shell.folder))return false
+ if(query.text){
+  const fields=[x.name,x.file,...x.tags,...shell.cues(x).map(c=>c.name)]
+  if(shell.db.mods.scene)fields.push(...x.scenes.map(s=>s.name))
+  if(!query.matches([normalizeSearch(fields.join(' '))]))return false
+ }
+ return (!shell.filter||shell.filter==='online'&&!x.offline||shell.filter==='candidate'&&shell.db.mods.detect&&x.cues.some(c=>!c.approved)||shell.filter==='short'&&x.len<=90||shell.filter==='scene'&&shell.db.mods.scene&&x.scenes.length)
 }
 function results(){
  if(!shell.$('#results'))return
- let list=shell.db.files.filter(match);
+ const query=searchQuery(shell.$('#search').value)
+ let list=shell.db.files.filter(x=>match(x,query));
  const s=shell.$('#sort').value;
  if(s==='abc')list.sort((a,b)=>a.name.localeCompare(b.name,'ja'));else if(s==='length')list.sort((a,b)=>a.len-b.len);else if(shell.folder==='history')list.sort((a,b)=>shell.db.history.indexOf(a.id)-shell.db.history.indexOf(b.id));
  shell.$('#dbCount').textContent=list.length+' / '+shell.db.files.length+' 素材';
@@ -107,7 +113,7 @@ function saveCue(id){
   data.slot=slot
  }else if(c)data.slot=c.approved?null:undefined;
  if(c){Object.assign(c,data);shell.cue=c.id}else{shell.cue=shell.uid++;shell.f().cues.push({...data,id:shell.cue,auto:false})}
- shell.assignSlots(shell.f());if(!shell.save())return;shell.close();inspector();results();shell.D.forEach(shell.drawDeck);shell.notice('キューを保存しました')
+ shell.assignSlots(shell.f());if(!shell.save([shell.f().id]))return;shell.close();inspector();results();shell.D.forEach(shell.drawDeck);shell.notice('キューを保存しました')
 }
 function editAsset(){
  const x=shell.f();
@@ -121,7 +127,7 @@ function saveAsset(v){
  const poster=Math.round(shell.$('#poster').valueAsNumber*1e6);
  if(!(poster>=0&&poster<Math.round(shell.f().len*1e6)))return invalid('画像の位置が範囲外です');
  Object.assign(shell.f(),{name,tags,poster});
- if(!shell.save())return;shell.close();drawLibrary();shell.D.forEach(shell.drawDeck);shell.notice('素材情報を保存しました')
+ if(!shell.save([shell.f().id]))return;shell.close();drawLibrary();shell.D.forEach(shell.drawDeck);shell.notice('素材情報を保存しました')
 }
 function resetFilters(){shell.libraryManager.reset();shell.libraryTags.clear();shell.folder='all';shell.filter='';if(shell.$('#search')){shell.$('#search').value='';shell.$('#results').scrollTop=0}}
 function doSearch(q){
@@ -130,7 +136,10 @@ function doSearch(q){
  else window.dispatchEvent(new CustomEvent('vj-search',{detail:q}))
  drawLibrary()
 }
-function toggle(k){shell.db.mods[k]=!shell.db.mods[k];shell.save();shell.modules();drawLibrary();shell.updateMix();shell.D.forEach(shell.drawDeck)}
+function toggle(k){
+ if(!shell.commitSettings({mods:{...shell.db.mods,[k]:!shell.db.mods[k]}}))return
+ shell.modules();drawLibrary();shell.updateMix();shell.D.forEach(shell.drawDeck)
+}
 function mergeAsset(x){
  const local=shell.file(x.id)
  if(local){
@@ -186,7 +195,7 @@ function sceneAction(act,v){
   }
   if(!count){shell.close();shell.notice('新しい音量上昇を検出できませんでした');return}
  }
- if(!shell.save())return
+ if(!shell.save([x.id]))return
  shell.close();drawLibrary();shell.D.forEach(shell.drawDeck)
 }
 

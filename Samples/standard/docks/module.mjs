@@ -1,4 +1,4 @@
-import {moduleAt,labels,source} from '../sdk.mjs'
+import {usesLocalInputs,moduleAt,labels,source,isMix} from '../sdk.mjs'
 import {fxPanel} from './effects.mjs'
 import {tick,command} from './shared.mjs'
 import {mixPanel} from '../matrix-six/layers.mjs'
@@ -6,7 +6,7 @@ export function activate(ctx){
  const {sdk,root,settings}=ctx,id=settings.module
  const g=sdk.state.graph,n=moduleAt(g,id)
  if(!n){root.textContent='接続先なし';return}
- if(g.video?.localInputs&&['video.mix','video.blend'].includes(n.addon))return mixPanel(ctx,id)
+ if(usesLocalInputs(g.video)&&isMix(n))return mixPanel(ctx,id)
  const layer=id.startsWith('layer:')
  root.innerHTML='<div class="line"><strong></strong><button>配線 ↗</button></div>'
  const names=labels(g,sdk.catalog)

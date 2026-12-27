@@ -1,33 +1,147 @@
-import {triggerSource} from './runtime.mjs'
+import {automationPaths,triggerSource} from './runtime.mjs'
+import {span} from './player.mjs'
 const titles={macro:'Macro',step:'Sequencer',ramp:'Timeline'}
+
+function holdButton(button,service,notice,signal){
+ let key
+ function press(input){
+  if(key!=null||service.gated)return
+  try{service.setGate(true);if(service.gated)key=input}catch(e){notice(e.message)}
+ }
+ function release(){
+  if(key!=null)service.setGate(false)
+  key=null
+ }
+ button.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return
+  button.setPointerCapture(e.pointerId)
+  press(e.pointerId)
+ }
+ button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>{
+  if(key===e.pointerId)release()
+ }
+ button.onkeydown=e=>{
+  if(e.key!==' '&&e.key!=='Enter')return
+  e.preventDefault()
+  if(!e.repeat)press(e.key)
+ }
+ button.onkeyup=e=>{if(key===e.key)release()}
+ button.onblur=()=>{if(typeof key==='string')release()}
+ window.addEventListener('blur',release,{signal})
+ signal.addEventListener('abort',release,{once:true})
+}
+
+function overview(box,rows,labels,bpm){
+ const {beats,seconds}=span(rows)
+ const length=Math.max(beats,seconds*bpm/60)
+ const width=length||1
+ const scale=t=>100*t/width
+ box.replaceChildren()
+ box.hidden=!rows.length
+ const track=(title,unit)=>{
+  const name=document.createElement('span'),lane=document.createElement('div')
+  name.textContent=title;name.title=title
+  lane.className='lane'
+  if(unit)lane.title=unit
+  box.append(name,lane)
+  return lane
+ }
+ const ruler=track(bpm.toFixed(1)+' BPM')
+ ruler.classList.add('ruler')
+ const interval=Math.max(1,2**Math.ceil(Math.log2(width/8)))
+ box.style.setProperty('--grid',scale(interval)+'%')
+ for(let t=0;t<width*.85;t+=interval){
+  const mark=document.createElement('span')
+  mark.textContent=t;mark.style.left=scale(t)+'%';ruler.append(mark)
+ }
+ const end=document.createElement('b')
+ end.textContent=length?'↻ '+Number(length.toFixed(2))+' 拍':'単発'
+ ruler.append(end)
+ const lanes=rows.map((row,i)=>{
+  const lane=track(labels[i]+(row.seconds?' · '+row.duration+' 秒':''),titles[row.type])
+  const unit=row.seconds?bpm/60:1
+  if(row.type==='ramp'){
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+   const line=document.createElementNS(svg.namespaceURI,'line')
+   svg.setAttribute('viewBox','0 0 100 20')
+   svg.setAttribute('preserveAspectRatio','none')
+   for(const [k,v] of Object.entries({x1:scale(row.at*unit),x2:scale((row.at+row.duration)*unit),y1:18-row.from*16,y2:18-row.value*16}))
+    line.setAttribute(k,v)
+   svg.append(line);lane.append(svg)
+   lane.title+=' · '+row.duration+(row.seconds?' 秒':' 拍')
+  }else{
+   const count=row.type==='macro'?1:Math.min(128,row.count)
+   for(let n=0;n<count;n++){
+    const mark=document.createElement('i')
+    if(row.type==='macro')mark.className='macro'
+    mark.style.left=scale(row.type==='macro'?0:row.at+n*row.every)+'%'
+    lane.append(mark)
+   }
+  }
+  return lane
+ })
+ return frame=>{
+  const playing=frame?.beats!=null
+  box.classList.toggle('playing',playing)
+  if(!playing)return
+  box.style.setProperty('--playhead',Math.min(100,scale(frame.beats))+'%')
+  rows.forEach((row,i)=>{
+   const t=(row.seconds?frame.seconds:frame.beats)-row.at
+   const active=row.type==='ramp'?t>=0&&t<=row.duration:row.type==='macro'?frame.beats<.18:
+    t>=0&&t<row.count*row.every&&t%row.every<.18
+   lanes[i].classList.toggle('active',active)
+  })
+ }
+}
+
 export function activate({root,id,settings,change,links,sdk,signal}){
  id=settings.instance??id
  const owner=sdk.modules.acquire('automation:'+id,settings)
- const {service}=owner,{path}=service
+ const {service}=owner,{path,gatePath}=automationPaths(id)
  settings=owner.settings
  root.classList.add('automation')
- root.innerHTML='<div class="line"><input aria-label="演出名" maxlength="36" type="text"><button>実行</button><button>停止</button><small>待機</small></div>'+
-  '<div class="line">Trigger<select aria-label="トリガー"><option value="manual">ボタン / MIDI / OSC</option><option value="beat">Beat Generator</option><option value="signal">任意の信号</option></select><label>signal:<input aria-label="信号名" maxlength="64" placeholder="example.bass" size="14"></label><label>しきい値 <input aria-label="しきい値" type="number" min="1" max="100"> %</label><button>信号待ち</button></div>'+
-  '<div class="steps"></div><div class="line"><button>＋ Macro</button><button>＋ Sequencer</button><button>＋ Timeline</button></div><small></small>'
- const [name,signalName,threshold]=root.querySelectorAll('input'),source=root.querySelector('select')
- const [run,stop,arm,...add]=root.querySelectorAll('button'),status=root.querySelector('small')
- const list=root.querySelector('.steps')
- const rows=[]
+ root.innerHTML=`
+  <div class="playback">
+   <div class="line"><input aria-label="演出名" maxlength="36" type="text"><small class="status"></small><button>停止</button></div>
+   <div class="line"><span>Trigger</span><button title="単発で実行。値は維持します">実行</button>
+    <select aria-label="再生モード"><option value="once">One Shot</option><option value="restart">Retrigger</option></select>
+    <span>Gate</span><button title="押している間だけ ON">Hold</button><button title="押すたびに ON / OFF">Toggle</button>
+    <label>開始 <select aria-label="開始タイミング"><option value="0">即時</option><option value="1">次の拍頭</option><option value="4">次の小節頭</option></select></label>
+   </div>
+  </div>
+  <div class="score" aria-label="演出の時間軸"></div>
+  <div class="line">入力<select aria-label="トリガー"><option value="manual">ボタン / MIDI / OSC</option><option value="beat">Beat Generator</option><option value="signal">任意の信号</option></select>
+   <select aria-label="信号の動作"><option value="trigger">Trigger</option><option value="gate">Gate</option></select>
+   <label>signal:<input aria-label="信号名" maxlength="64" placeholder="example.bass" size="14"></label>
+   <label>しきい値 <input aria-label="しきい値" type="number" min="1" max="100"> %</label><button>信号待ち</button>
+  </div>
+  <div class="steps"></div><div class="line"><button>＋ Macro</button><button>＋ Sequencer</button><button>＋ Timeline</button></div>
+  <details><summary>MIDI MAP・OSC の操作先</summary><small></small></details>`
+ const [name,signalName,threshold]=root.querySelectorAll('input')
+ const [mode,quantize,source,signalMode]=root.querySelectorAll('select')
+ const [stop,run,hold,toggle,arm,...add]=root.querySelectorAll('button')
+ const status=root.querySelector('.status'),score=root.querySelector('.score')
+ const list=root.querySelector('.steps'),rows=[]
  run.dataset.control=path
- root.lastElementChild.textContent=path
+ hold.dataset.control=toggle.dataset.control=gatePath
+ root.querySelector('details small').textContent='Trigger　'+path+'\nGate　'+gatePath
  function save(){
-   const patch={name:name.value,trigger:source.value,signalName:signalName.value.trim(),threshold:+threshold.value,length:rows.length}
+  const patch={name:name.value,trigger:source.value,signalName:signalName.value.trim(),threshold:+threshold.value,
+   quantize:+quantize.value,retrigger:mode.value==='restart',signalMode:signalMode.value,length:rows.length}
   rows.forEach((row,i)=>patch['row'+i]=JSON.stringify(row))
   for(let i=rows.length;i<settings.length&&i<32;i++)patch['row'+i]=''
   owner.update(patch);change(patch)
  }
  function triggerUI(){
-  arm.hidden=source.value==='manual'
+  arm.hidden=signalMode.hidden=source.value==='manual'
   threshold.parentElement.hidden=signalName.parentElement.hidden=source.value!=='signal'
  }
  name.onchange=source.onchange=signalName.onchange=threshold.onchange=save
+ mode.onchange=quantize.onchange=signalMode.onchange=save
  stop.onclick=service.stop
  run.onclick=()=>{try{service.start()}catch(e){links.notice(e.message)}}
+ holdButton(hold,service,links.notice,signal)
+ toggle.onclick=()=>{try{service.setGate(!service.gated)}catch(e){links.notice(e.message)}}
  arm.onclick=()=>{
   if(!service.armed&&source.value==='signal'&&(!threshold.checkValidity()||!threshold.value))return links.notice('しきい値は1〜100%です')
   try{service.arm()}catch(e){links.notice(e.message)}
@@ -45,7 +159,7 @@ export function activate({root,id,settings,change,links,sdk,signal}){
     el.setAttribute('aria-label',label)
     for(const [id,title] of options)el.add(new Option(title,id))
     el.value=value
-    el.onchange=()=>{update(el.value);save();draw()}
+    el.onchange=()=>{update(el.value);save()}
     line.append(el)
    }
    function number(key,label,mult=1,min=0,max=4096,step='any'){
@@ -70,20 +184,49 @@ export function activate({root,id,settings,change,links,sdk,signal}){
    }
    if(kind==='normalized')number('value',row.type==='ramp'?'終点 %':'値 %',100,0,100)
    if(kind==='boolean')select('値',[['on','ON'],['off','OFF']],row.value?'on':'off',v=>row.value=v==='on')
+   if(row.type==='macro'&&kind!=='trigger'){
+    const label=document.createElement('label'),restore=document.createElement('input')
+    restore.type='checkbox';restore.checked=row.restore===true
+    restore.onchange=()=>{row.restore=restore.checked;save()}
+    label.className='restore'
+    label.title='Gate OFF で復元します。Trigger の実行では値を維持します。'
+    label.append(restore,'ボタンリリース時に元の値へ戻す（Gate OFF）')
+    line.append(label)
+   }
    if(row.type==='step'){
     number('at','開始拍');number('every','間隔',1,.25);number('count','回数',1,1,128,1)
    }
    const remove=document.createElement('button')
-   remove.textContent='削除';remove.onclick=()=>{rows.splice(i,1);save();draw()}
+   remove.textContent='削除';remove.onclick=()=>{rows.splice(i,1);save()}
    line.append(remove);list.append(line)
   })
   add.forEach(b=>b.disabled=rows.length>=32)
  }
+ let showPosition,tempo
+ function redraw(){
+  tempo=sdk.clock.read().bpm
+  const labels=Array.from(list.querySelectorAll('[aria-label="操作先"]'),el=>el.selectedOptions[0]?.textContent??'未設定')
+  showPosition=overview(score,rows,labels,tempo)
+ }
  function refresh(config){
-  run.disabled=service.progress!==null
-  status.textContent=service.progress===null?'待機':service.progress.toFixed(1)+' 拍'
-  arm.classList.toggle('on',service.armed);arm.textContent=service.armed?'待受解除':'信号待ち'
-  if(!config)return
+  const {frame,gated,armed}=service
+  run.disabled=gated||!!frame&&!settings.retrigger
+  toggle.classList.toggle('on',gated)
+  toggle.setAttribute('aria-pressed',String(gated))
+  arm.classList.toggle('on',armed);arm.textContent=armed?'待受解除':'信号待ち'
+  const state=frame?.beats!=null?(gated?'↻ '+frame.cycle+' 周目':'▶ 再生中')+' · '+frame.beats.toFixed(1)+' 拍':
+   gated?'Gate ON':armed?'◎ 信号待ち':'■ 停止'
+  const text=frame?.remaining!=null?(frame.beats!=null?state+' / 再開':'開始待ち')+' 残り '+frame.remaining.toFixed(1)+' 拍':state
+  if(status.textContent!==text)status.textContent=text
+  status.classList.toggle('active',!!frame||gated)
+  if(!config){
+   if(frame&&frame.bpm!==tempo)redraw()
+   showPosition?.(frame)
+   return
+  }
+  mode.value=settings.retrigger?'restart':'once'
+  quantize.value=String(settings.quantize??0)
+  signalMode.value=settings.signalMode??'trigger'
   name.value=settings.name||'演出 '+id.slice(0,4)
   const trigger=triggerSource(settings)
   source.value=trigger.mode;signalName.value=trigger.name;threshold.value=settings.threshold??50
@@ -95,13 +238,15 @@ export function activate({root,id,settings,change,links,sdk,signal}){
    rows.push(row)
   }catch{links.notice('Automation の行を復元できません　'+(i+1))}
  }
-  draw();triggerUI()
+  draw();triggerUI();redraw();showPosition(frame)
  }
  add.forEach((btn,i)=>btn.onclick=()=>{
-  rows.push({type:Object.keys(titles)[i],path:'',value:1,at:0,from:0,duration:4,every:1,count:1})
-  save();draw()
+  const type=Object.keys(titles)[i]
+  rows.push({type,path:'',value:1,at:0,from:0,duration:4,every:1,count:1,...(type==='macro'?{restore:true}:{})})
+  save()
  })
  owner.bind(refresh,signal);refresh(true)
+ sdk.clock.subscribe(s=>{if(s.bpm!==tempo){redraw();showPosition(service.frame)}},signal)
 }
 
 export {automation as serviceFactory} from './runtime.mjs'

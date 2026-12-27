@@ -1,0 +1,42 @@
+{
+  "api": 1,
+  "id": "vj.spectrum",
+  "title": "Video Spectrum",
+  "version": "1.0.0",
+  "addons": [
+    {
+      "id": "vj.spectrum.mask",
+      "title": "Video Spectrum Mask",
+      "kind": "video",
+      "entry": "./mask.mjs",
+      "input": [
+        "in"
+      ],
+      "output": [
+        "out"
+      ],
+      "mixThrough": true,
+      "multiple": false,
+      "description": "音声解析の帯域に合わせて映像の一部を透過します。停止中と解析未接続時は入力をそのまま出力します。"
+    },
+    {
+      "id": "vj.spectrum.panel",
+      "title": "Video Spectrum",
+      "kind": "dock",
+      "entry": "./panel.mjs",
+      "input": [
+        "state"
+      ],
+      "output": [
+        "commands"
+      ],
+      "behavior": "shared",
+      "service": "vj.spectrum.panel",
+      "providers": [
+        "serviceFactory"
+      ],
+      "multiple": true,
+      "description": "Video Spectrum Mask のプレビュー・素材切替・帯域数・感度・減衰・反転・MIDI操作。"
+    }
+  ]
+}

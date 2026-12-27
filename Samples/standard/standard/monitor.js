@@ -1,7 +1,9 @@
+import {AudioOutputs} from '../sdk.mjs'
 export function create(sdk,shell){
 shell.ICONS.Headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/>'
-class MonitorPanel{
+class MonitorPanel extends AudioOutputs {
  constructor(){
+  super()
   shell.$('#analysisStop').onclick=()=>shell.send('analysis','')
   this.sync(sdk.state.audio)
   this.level(shell.db.phonesVolume??25)
@@ -22,17 +24,6 @@ class MonitorPanel{
   if(changed&&shell.$('#modal').open&&shell.$('#phonesDevice'))this.fillDevices()
   this.update()
  }
- get outputs(){
-  return this.devices.filter(d=>d.deviceId&&!['default','communications'].includes(d.deviceId))
- }
- device(id){
-  return this.devices.find(d=>d.deviceId===(id||'default'))
- }
- conflict(phones,program,audio){
-  if(!audio||!phones)return false
-  const p=this.device(phones),m=this.device(program)
-  return phones===program||!!(p?.groupId&&p.groupId===m?.groupId)
- }
  level(value){
   shell.db.phonesVolume=Math.max(0,Math.min(100,Math.round(value)))
   shell.$('#phonesVolume').value=shell.db.phonesVolume
@@ -41,7 +32,7 @@ class MonitorPanel{
  volume(value){this.level(value);shell.send('volume',shell.db.phonesVolume)}
  toggle(d){
   if(!this.channels[d])return shell.notice('音声付きの動画をロードしてください')
-  if(!shell.db.phonesDevice||!this.device(shell.db.phonesDevice)||this.conflict(shell.db.phonesDevice,shell.db.programDevice,shell.db.audio))return this.settings(d)
+  if(!this.canMonitor(shell.db))return this.settings(d)
   shell.send('listen',null,d)
  }
  update(){
@@ -109,14 +100,16 @@ class MonitorPanel{
   shell.$('#soundHint').textContent=error||hint||(!this.outputs.length?'利用できる出力機器がありません。':'')
  }
  apply(side){
-  if(shell.$('#protect')){
-   shell.db.protect=shell.$('#protect').checked
-   shell.db.preview=shell.$('#preview').checked
+  const patch={
+   phonesDevice:shell.$('#phonesDevice').value,
+   programDevice:shell.$('#programDevice').value,
+   audio:shell.$('#programEnabled').checked
   }
-  shell.db.phonesDevice=shell.$('#phonesDevice').value
-  shell.db.programDevice=shell.$('#programDevice').value
-  shell.db.audio=shell.$('#programEnabled').checked
-  if(!shell.save())return
+  if(shell.$('#protect')){
+   patch.protect=shell.$('#protect').checked
+   patch.preview=shell.$('#preview').checked
+  }
+  if(!shell.commitSettings(patch))return
   const {audio,programDevice,phonesDevice,protect,preview}=shell.db
   shell.send('audio',{audio,programDevice,phonesDevice,protect,preview},side)
   if(shell.$('#analysisSource').value!==this.analysis)shell.send('analysis',shell.$('#analysisSource').value)

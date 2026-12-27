@@ -95,7 +95,7 @@ const libraryManager=(()=>{
  }
  function setFlag(items,flag,value){
   for(const x of items)x[flag]=value
-  if(!shell.save())return
+  if(!shell.save(items.map(x=>x.id)))return
   if(flag==='archived'){reset();shell.selected=0;shell.cue=null}
   shell.drawLibrary()
   shell.notice(items.length+' 件を'+(flag==='archived'?(value?'削除しました。アーカイブから復元できます':'復元しました'):value?'お気に入りに追加しました':'お気に入りから外しました'))

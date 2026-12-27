@@ -1,3 +1,4 @@
+import {usesMixNodes} from '../sdk.mjs'
 import {cross} from './view.mjs'
 import {panel,slider} from './panel.mjs'
 
@@ -13,7 +14,7 @@ export function activate(ctx){
   const toggle=button('ab'),fader=$('#cross')
   toggle.disabled=data.channels?false:inputs.length<=3
   toggle.title=data.channels?'グループの割り当てはデッキ管理から変更できます':toggle.disabled?'4段以上で利用できます':'Aは1〜3段、Bは4段目以降'
-  if(ctx.sdk.state.graph.video?.mixNodes){
+  if(usesMixNodes(ctx.sdk.state.graph.video)){
    toggle.textContent='配線 ↗';toggle.title='映像ノードエディターを開く'
    toggle.setAttribute('aria-label',toggle.title)
   }

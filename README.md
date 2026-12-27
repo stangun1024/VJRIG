@@ -6,18 +6,18 @@
 
 VJ System は、演奏に合わせてパネルを並べ替え、欲しい機能を AI と一緒にアドオンとして作れる Windows 用 VJ ソフトです。
 
-**[Windows x64 版をダウンロード（ZIP・約400 MB）](https://github.com/stangun1024/VJSystem-Releases/releases/download/v0.1.0-preview.3/VJSystem-v0.1.0-win-x64.zip)**　·　[紹介動画（70秒・音あり・MP4）](https://raw.githubusercontent.com/stangun1024/VJSystem-Releases/main/preview.mp4)　·　[リリース情報](https://github.com/stangun1024/VJSystem-Releases/releases/tag/v0.1.0-preview.3)
+**[Windows x64 版をダウンロード（ZIP・約402 MB）](https://github.com/stangun1024/VJSystem-Releases/releases/download/v0.1.0-preview.4/VJSystem-v0.1.0-win-x64.zip)**　·　[紹介動画（70秒・音あり・MP4）](https://raw.githubusercontent.com/stangun1024/VJSystem-Releases/main/preview.mp4)　·　[リリース情報](https://github.com/stangun1024/VJSystem-Releases/releases/tag/v0.1.0-preview.4)
 
 [![紹介動画の抜粋。左から2デッキのクロスフェード、MATRIX 6での映像合成、音に合わせて映像を切り抜くVideo Spectrum](guide/showcase.gif)](https://raw.githubusercontent.com/stangun1024/VJSystem-Releases/main/preview.mp4)
 
-**Developer Preview 3 で試せること**　2DECK VDJ、MATRIX 6、ページ編集、アドオンの自作。練習映像30本付きで、AI や外部機材がなくても演奏できます。
+**Developer Preview 4 ｜ MCP・Video Spectrum 同梱**　練習映像30本付き。AI や外部機材がなくても演奏できます。
 
-> 右の **Video Spectrum** は追加アドオンの作例です。Preview 3 の ZIP には Video Spectrum と MCP サーバーは含まれません。動画では会話と操作を一部再現し、導入手順を短縮しています。
+> 動画では会話と操作を一部再現し、導入手順を短縮しています。右の **Video Spectrum** は同梱の追加アドオンです。AI からの配置編集やタグ操作には [Codex 連携の設定](sdk/CODEX.md)が必要です。
 
 ## 青いリングと橙の格子で、最初のミックス
 
-1. [本体 ZIP](https://github.com/stangun1024/VJSystem-Releases/releases/download/v0.1.0-preview.3/VJSystem-v0.1.0-win-x64.zip) と [照合用の .sha256](https://github.com/stangun1024/VJSystem-Releases/releases/download/v0.1.0-preview.3/VJSystem-v0.1.0-win-x64.zip.sha256) を保存します。PowerShell で `Get-FileHash .\VJSystem-v0.1.0-win-x64.zip` を実行し、値を照合します。GitHub の「Source code」には実行環境が含まれません。
-2. ZIP をすべて展開し、**はじめに.html** を開きます。**VJSystem.cmd** をダブルクリックして「取得して起動」を選びます。初回は [FFmpeg 9.0.1 と FFprobe](https://github.com/GyanD/codexffmpeg/releases/tag/9.0.1) を取得します（約111 MB）。手動配置の手順もガイドにあります。
+1. [本体 ZIP](https://github.com/stangun1024/VJSystem-Releases/releases/download/v0.1.0-preview.4/VJSystem-v0.1.0-win-x64.zip) と [照合用の .sha256](https://github.com/stangun1024/VJSystem-Releases/releases/download/v0.1.0-preview.4/VJSystem-v0.1.0-win-x64.zip.sha256) を保存します。PowerShell で `Get-FileHash .\VJSystem-v0.1.0-win-x64.zip` を実行し、値を照合します。GitHub の「Source code」には実行環境が含まれません。
+2. ZIP を新しいフォルダにすべて展開し、**はじめに.html** を開きます。**VJSystem.cmd** をダブルクリックして「取得して起動」を選びます。初回は [FFmpeg 9.0.1 と FFprobe](https://github.com/GyanD/codexffmpeg/releases/tag/9.0.1) を取得します（約111 MB）。手動配置の手順もガイドにあります。
 3. 左下の **First Mix** で **A-Orbit** を選び、右下の「A にロード」を押します。次に **B-Grid** を「B にロード」します。
 4. **PROGRAM** の下のフェーダーを左から右へ。中央で青と橙が重なります。端まで動かしたら、**CUT** で瞬時に、**AUTO** でゆっくり切り替えてみてください。
 
@@ -31,7 +31,21 @@ VJ System は、演奏に合わせてパネルを並べ替え、欲しい機能�
 | **0:19　ページ編集** | パネルの境界をドラッグしてプレビューを大きく。ブランクのページを追加すれば、同じ映像を流したまま、演奏用と素材探し用の画面を切り替えられます。 |
 | **0:25　MATRIX 6** | 下の段に **Chrome Knot**、上の段に **Star Dust** を置き、合成を **Screen** に。上の段の不透明度を上げると、立体の上に光の粒が浮かびます。 |
 | **0:32　アドオン制作** | 「映像そのものをスペクトラムにしたい」から生まれたのが **Video Spectrum**。音の帯域ごとに映像を細く切り抜き、低音から高音までの強さを帯の高さで見せます。 |
-| **0:52　AI との連携** | 開発版では MCP 経由で AI にパネルの配置や素材のタグ付けを頼めます。Preview 3 では「ページ編集」と「素材管理」から手動で操作できます。 |
+| **0:52　AI との連携** | [Codex 連携](sdk/CODEX.md)を設定して、パネルの配置や素材のタグ付けを頼めます。最初は「青のタグが付いた素材を探して」と声をかけてみてください。 |
+
+### PV の演出を試す
+
+**[Video Spectrum](Samples/video-spectrum/README.md)** は新規環境で初回起動時に登録されます。「アドオン」→「アドオン管理」→「導入済み」で `vj.spectrum` が有効か確認します。既存環境で未導入なら「ZIPをインストール」で [video-spectrum.zip](Samples/video-spectrum.zip) を選び、再起動します。同じ管理画面で無効化・削除もできます。
+
+1. 「ページ編集」でデッキ A を右クリックし、「新規モジュールを追加」→「エフェクト」→ **Video Spectrum Mask** をデッキ A と A/B MIX の間に挿入します。
+2. もう一度右クリックし、「既存モジュールを追加」→ **Video Spectrum** を配置して保存します。
+3. 同梱映像は無音です。「音声設定」で音の出ている解析入力を選び、パネルの「開始」を押します。帯域数やミラーを変え、「停止」で元の映像に戻せます。
+
+[定義](Samples/video-spectrum/addon.json)　·　[操作パネル](Samples/video-spectrum/panel.mjs)　·　[映像マスク](Samples/video-spectrum/mask.mjs)　·　[AI と登録・配線を確認する](Samples/video-spectrum/README.md)
+
+### Codex で素材を探す・卓を編集する
+
+Codex は別途必要です。展開先で **Setup-Codex.cmd** を実行し、そのフォルダを Codex で開きます。VJ System の「アドオン」→「入出力・連携」→「外部ツール連携」→「接続設定」で **Codex 連携を開始**。最初は「AIに直接操作を許可」をオフにして、変更を保存する前に提案を確認できます。[初回設定・接続確認・解除の手順](sdk/CODEX.md)
 
 ## AI と一緒に、切替卓にボタンを足す
 

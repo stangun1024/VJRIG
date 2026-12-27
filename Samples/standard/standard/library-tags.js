@@ -1,3 +1,4 @@
+import {normalizeSearch} from '../sdk.mjs'
 export function create(sdk,shell){
 // Playlists select the source. Tag filters narrow that source without changing membership.
 const libraryTags=(()=>{
@@ -58,8 +59,8 @@ const libraryTags=(()=>{
    '<p id="noTag" hidden>該当するタグはありません</p></div>')
   const input=shell.$('#tagQuery')
   input.oninput=()=>{
-   const q=input.value.trim().normalize('NFKC').toLowerCase()
-   for(const b of shell.$$('#tagCatalog button'))b.hidden=!b.dataset.v.normalize('NFKC').toLowerCase().includes(q)
+   const q=normalizeSearch(input.value)
+   for(const b of shell.$$('#tagCatalog button'))b.hidden=!normalizeSearch(b.dataset.v).includes(q)
    for(const group of shell.$$('#tagCatalog section'))group.hidden=!group.querySelector('button:not([hidden])')
    shell.$('#noTag').hidden=!!shell.$('#tagCatalog section:not([hidden])')
   }
@@ -91,7 +92,7 @@ const libraryTags=(()=>{
    if(!changed.length)return shell.invalid('すべての素材に追加済みです')
    for(const x of changed)x.tags=[...new Set([...x.tags,...tags])]
    shell.close()
-   if(shell.save()){shell.drawLibrary();shell.notice(changed.length+' 件にタグを追加しました')}
+   if(shell.save(changed.map(x=>x.id))){shell.drawLibrary();shell.notice(changed.length+' 件にタグを追加しました')}
   }
  }
  function editShortcuts(){
@@ -147,9 +148,7 @@ const libraryTags=(()=>{
     next.push({id:row.dataset.id,name:tags[0]})
    }
    const previous=shell.db.tagShortcuts
-   shell.db.tagShortcuts=next
-   if(!shell.save()){
-    shell.db.tagShortcuts=previous
+   if(!shell.commitSettings({tagShortcuts:next})){
     error.textContent='保存できませんでした。内容を確認して再試行してください。'
     return
    }

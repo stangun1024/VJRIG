@@ -1,3 +1,4 @@
+import {usesMixNodes} from '../sdk.mjs'
 import {tick} from './shared.mjs'
 
 export function activate(ctx){
@@ -22,7 +23,7 @@ export function activate(ctx){
  for(const btn of [cut,auto])btn.onclick=()=>ctx.sdk.controls.dispatch(btn.dataset.control).catch(failed)
  function refresh({graph,mix,moduleValues}){
   const info=ctx.sdk.routingInfo(graph)
-  const nodes=graph.video?.mixNodes?graph.video.nodes.filter(n=>n.addon==='video.blend'):[]
+  const nodes=usesMixNodes(graph.video)?graph.video.nodes.filter(n=>n.addon==='video.blend'):[]
   if(last!==graph){
    last=graph
    target.replaceChildren(new Option('メイン',''),...nodes.map(n=>new Option(n.name,n.id)))

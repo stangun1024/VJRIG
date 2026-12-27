@@ -1,4 +1,4 @@
-import {freshRow,gridState,modes} from './sdk.mjs'
+import {usesMixNodes,freshRow,gridState,modes} from './sdk.mjs'
 import {performanceSession} from './layer-session.mjs'
 
 function bindingsFor(bindings,old,channels){
@@ -33,7 +33,7 @@ export const layerModel={
      !Object.hasOwn(modes,r.blend)||!Number.isFinite(r.volume??100)||(r.volume??100)<0||(r.volume??100)>100)||
     matrixSix.slots.some(row=>!Array.isArray(row)||row.length!==12)||
     !Number.isFinite(matrixSix.master)||matrixSix.master<0||matrixSix.master>100||
-    !video?.mixNodes&&(!Number.isFinite(matrixSix.cross)||matrixSix.cross<0||matrixSix.cross>100)||
+    !usesMixNodes(video)&&(!Number.isFinite(matrixSix.cross)||matrixSix.cross<0||matrixSix.cross>100)||
     matrixSix.rows.length!==channels.length||matrixSix?.slots?.length!==channels.length)throw Error('デッキの接続と合成設定を確認してください')
  },
  route({graph,channels,previous,decks,inputs,mode,mix}){

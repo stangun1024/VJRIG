@@ -1,3 +1,4 @@
+import {usesLocalInputs} from '../sdk.mjs'
 export function activate({addon,root,sdk,links,settings,change,subscribe,signal}){
  const type=addon.slice(5),key=type==='camera'?type:type+'in'
  const active=id=>sdk.state.active.includes(id)
@@ -33,7 +34,7 @@ export function activate({addon,root,sdk,links,settings,change,subscribe,signal}
    await run('start',{id:select.value,level:+range.value})
   })
   const {video}=sdk.state.graph
-  const wired=video?.localInputs&&video.nodes.some(n=>n.addon===id&&video.links.some(l=>l.from==='node:'+n.id+'.out'))
+  const wired=usesLocalInputs(video)&&video.nodes.some(n=>n.addon===id&&video.links.some(l=>l.from==='node:'+n.id+'.out'))
   range.value=active(id)?sdk.state.io[id].level:settings.level??(wired?0:100)
   pct.textContent=range.value+'%'
   range.oninput=()=>{

@@ -1,9 +1,9 @@
-import {controls} from '../sdk.mjs'
+import {usesLocalInputs,controls} from '../sdk.mjs'
 import {tick} from './shared.mjs'
 
 export function activate(ctx){
  const {matrix,root}=ctx
- const local=ctx.sdk.state.graph.video?.localInputs
+ const local=usesLocalInputs(ctx.sdk.state.graph.video)
  const ranges=local?controls:[['opacity','不透明度',0,100,'%'],...controls]
  root.innerHTML='<div class="line"><select aria-label="対象レイヤー"></select><strong></strong></div>'+
   '<div class="line">'+(local?'':'<button data-key="mute">ミュート</button><button data-key="solo">ソロ</button>')+'<button data-key="mirror">ミラー</button></div>'+

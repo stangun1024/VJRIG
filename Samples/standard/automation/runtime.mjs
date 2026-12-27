@@ -39,15 +39,43 @@ export function triggerSource(settings){
  if(!trigger||trigger==='manual'||trigger==='beat')return {mode:trigger||'manual',name:signalName??''}
  return {mode:'signal',name:trigger==='signal'?signalName??'':trigger}
 }
+export function automationPaths(id){
+ return {path:'/vj/cmd/plugin/automation/'+id,gatePath:'/vj/set/plugin/automation/'+id}
+}
 export function automation(sdk,settings,id,emit){
- const path='/vj/cmd/plugin/automation/'+id
- let watch,unregister,progress=null
- const play=player(sdk,e=>sdk.notice(e),beats=>{progress=beats;emit()})
+ const {path,gatePath}=automationPaths(id)
+ let watch,unregister,unregisterGate,progress=null,frame=null,gate
+ const play=player(sdk,message=>{releaseGate();sdk.notice(message)},(beats,next)=>{
+  progress=beats;frame=next??null;emit()
+ })
  function rows(){
   return Array.from({length:Math.min(32,settings.length??0)},(_,i)=>JSON.parse(settings['row'+i]))
  }
- function stop(){watch?.abort();watch=null;play.stop();emit()}
- function start(){if(sdk.inputReady())play.start(rows())}
+ function releaseGate(){
+  gate?.abort();gate=null
+  emit()
+ }
+ function stop(){
+  watch?.abort();watch=null
+  play.stop();releaseGate()
+ }
+ function start(){
+  if(gate||!sdk.inputReady())return
+  return play.start(rows(),{quantize:settings.quantize,retrigger:settings.retrigger===true})
+ }
+ function setGate(on){
+  if(on===!!gate)return
+  if(!on){
+   play.stop();releaseGate()
+   return
+  }
+  if(!sdk.inputReady())return
+  const plan=rows()
+  compile(plan,sdk.controls)
+  play.stop()
+  gate=new AbortController()
+  return play.start(plan,{quantize:settings.quantize,gate:gate.signal})
+ }
  function arm(){
   if(watch)return stop()
   const {mode,name}=triggerSource(settings)
@@ -58,19 +86,27 @@ export function automation(sdk,settings,id,emit){
   if(!Number.isFinite(threshold)||threshold<1||threshold>100)throw Error('しきい値は1〜100%です')
   compile(rows(),sdk.controls)
   watch=new AbortController()
-  let first=true,high=false
+  let first=true,high=false,opened
   sdk.board.subscribe('signal:'+key,s=>{
    const now=(s?.value??0)>=threshold/100
-   if(!first&&now&&!high&&!play.running)try{start()}catch(e){sdk.notice(e.message)}
+   if(!first&&now!==high)try{
+    if(settings.signalMode==='gate'){
+     if(now&&!gate){setGate(true);opened=gate}
+     if(!now&&opened===gate)setGate(false)
+    }else if(now)start()
+   }catch(e){sdk.notice(e.message)}
    high=now;first=false
   },watch.signal)
   emit()
  }
+ function unregisterBoth(){unregister?.();unregisterGate?.()}
  function configure(){
-  stop()
-  unregister?.()
-  unregister=sdk.controls.register({path,title:'Automation · '+(settings.name||id.slice(0,4)),kind:'trigger',run:start,read:()=>play.running})
+  stop();unregisterBoth()
+  const title='Automation · '+(settings.name||id.slice(0,4))
+  unregister=sdk.controls.register({path,title:title+' · Trigger',kind:'trigger',run:start,read:()=>!gate&&play.running})
+  unregisterGate=sdk.controls.register({path:gatePath,title:title+' · Gate',kind:'boolean',run:setGate,read:()=>!!gate})
  }
  configure()
- return {start,stop,arm,configure,path,dispose(){stop();unregister?.()},get armed(){return !!watch},get progress(){return progress}}
+ return {start,stop,arm,configure,setGate,path,gatePath,dispose(){stop();unregisterBoth()},
+  get gated(){return !!gate},get armed(){return !!watch},get progress(){return progress},get frame(){return frame}}
 }

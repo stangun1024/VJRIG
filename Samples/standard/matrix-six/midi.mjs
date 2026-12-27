@@ -1,5 +1,7 @@
+import {usesLocalInputs} from '../sdk.mjs'
 import {esc,num} from './view.mjs'
 import {effects} from './live.mjs'
+import {isMix,mixSlots,mixSlotLabel} from './model.mjs'
 
 
 export function midiControls({bindings,save,act,notify,dialog,body,indices,columns,sdk,live}){
@@ -22,26 +24,24 @@ export function midiControls({bindings,save,act,notify,dialog,body,indices,colum
   ['group.2','背景全体 ミュート'],['group.0','グループ A ミュート'],...(sdk.state.graph.channels||indices.length>3?[['group.1','グループ B ミュート']]:[]),
   ...[...indices].reverse().flatMap(i=>columns.map(j=>['clip.'+i+'.'+j,'L'+(i+1)+'　クリップ '+num(j+1)]))]
  const strip=(key,title)=>['opacity','solo','mute'].map((k,n)=>[k+'.'+key,title+'　'+['不透明度','ソロ','ミュート'][n]])
- let mappedVideo,targets
- function mappings(){
+ let mappedVideo,targets,targetKeys
+ function mappings(refresh=false){
   const {video}=sdk.state.graph
-  if(targets&&mappedVideo===video)return targets
+  if(!refresh&&targets&&mappedVideo===video)return targets
   mappedVideo=video
-  const rows=video?.localInputs?video.nodes.flatMap(n=>['video.mix','video.blend'].includes(n.addon)?
-   n.settings.slots.flatMap((s,i)=>strip(n.id+'.'+s.key,esc(n.name)+' ・ '+(n.addon==='video.blend'?'AB'[i]:i+1))):[]):
+  const rows=usesLocalInputs(video)?video.nodes.filter(isMix).flatMap(n=>{
+   const slots=mixSlots(n,sdk.state.moduleValues)
+   return slots.flatMap(s=>strip(n.id+'.'+s.key,esc(n.name)+' ・ '+mixSlotLabel(n,s.key,slots)))
+  }):
    indices.flatMap(i=>strip(i,'L'+(i+1)))
-  const orphaned=video?.localInputs?[...new Set(Object.values(bindings))].filter(k=>/^(opacity|mute|solo)\.\d+$/.test(k))
+  const orphaned=usesLocalInputs(video)?[...new Set(Object.values(bindings))].filter(k=>/^(opacity|mute|solo)\.\d+$/.test(k))
    .map(k=>[k,'旧 L'+(+k.split('.')[1]+1)+' ・ '+k.split('.')[0]+'（要再割り当て）']):[]
-  return targets=[...common,...rows,...orphaned]
+  targets=[...common,...rows,...orphaned]
+  targetKeys=new Set(targets.map(([key])=>key))
+  return targets
  }
  const continuous=key=>key==='master'||key==='cross'||key.startsWith('opacity.')||key.startsWith('volume.')
- function input(event){
-  if(!port||event.target!==port)return
-  const msg=sdk.midi.decode(event)
-  if(!msg)return
-  const {code,value,cc,down}=msg
-  const id=JSON.stringify([port.id,code])
-  const key=bindings[id]
+ function input({code,value,cc,down},id,key){
   if(!down)release(id)
   if(!sdk.active()||sdk.state.graph.disabled.includes('midi'))return
   if(dialog.open){
@@ -53,7 +53,9 @@ export function midiControls({bindings,save,act,notify,dialog,body,indices,colum
    }
    return
   }
-  if(!sdk.performanceInputReady()||!mappings().some(([target])=>target===key))return
+  if(!sdk.performanceInputReady()||!key)return
+  mappings()
+  if(!targetKeys.has(key))return
   if(/^(col|clip)\./.test(key)&&!sdk.clipsVisible()&&!sdk.backgroundMidi())return
   if(continuous(key))return act(key,Math.round(value*100/127))
   if(!down||held.has(id))return
@@ -72,10 +74,15 @@ export function midiControls({bindings,save,act,notify,dialog,body,indices,colum
   const box=body.querySelector('#mapping')
   if(!box)return
   const y=body.scrollTop
-  box.innerHTML=port?mappings().map(([key,title])=>{
-   const id=Object.keys(bindings).find(id=>bindings[id]===key&&JSON.parse(id)[0]===port.id)
-   const old=sdk.state.graph.video?.localInputs&&/^(opacity|mute|solo)\.\d+$/.test(key)
-   return '<div class="midiLine">'+title+'<button data-learn="'+key+'" '+(old?'disabled':'')+'>'+(learn===key?'入力待ち':id?esc(JSON.parse(id)[1]):'割り当て')+'</button><button data-unmap="'+key+'" '+(id?'':'disabled')+'>解除</button></div>'
+  const assigned=new Map()
+  if(port)for(const [binding,key] of Object.entries(bindings)){
+   const [device,code]=JSON.parse(binding)
+   if(device===port.id&&!assigned.has(key))assigned.set(key,code)
+  }
+  box.innerHTML=port?mappings(true).map(([key,title])=>{
+   const code=assigned.get(key)
+   const old=usesLocalInputs(sdk.state.graph.video)&&/^(opacity|mute|solo)\.\d+$/.test(key)
+   return '<div class="midiLine">'+title+'<button data-learn="'+key+'" '+(old?'disabled':'')+'>'+(learn===key?'入力待ち':code?esc(code):'割り当て')+'</button><button data-unmap="'+key+'" '+(code?'':'disabled')+'>解除</button></div>'
   }).join(''):''
   body.scrollTop=y
  }
@@ -87,10 +94,11 @@ export function midiControls({bindings,save,act,notify,dialog,body,indices,colum
   if(port)sdk.midi.selection.set('clips',port.id)
   else sdk.midi.selection.delete('clips')
   if(port)unlisten=sdk.midi.input(port,event=>{
+   if(event.target!==port)return
    const msg=sdk.midi.decode(event)
    if(!msg)return
-   const mapped=bindings[JSON.stringify([port.id,msg.code])]
-   input(event)
+   const id=JSON.stringify([port.id,msg.code]),mapped=bindings[id]
+   input(msg,id,mapped)
    // Explicit clip mappings win collisions. Note-offs also reach the standard handler.
    return !!(mapped&&sdk.active()&&(msg.down||msg.cc))
   },1)

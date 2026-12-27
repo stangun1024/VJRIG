@@ -1,4 +1,4 @@
-import {setup,fxDefaults,mixedRows,crossPosition,modes,controls,createGrid,liveControls} from './sdk.mjs'
+import {usesMixNodes,usesLocalInputs,setup,fxDefaults,mixedRows,crossPosition,modes,controls,createGrid,liveControls,moduleAt,mixSlots} from './sdk.mjs'
 
 // One session per workspace. No document, panel or MIDI device is required.
 export async function performanceSession(sdk,options){
@@ -14,10 +14,10 @@ export async function performanceSession(sdk,options){
  const files=new Map()
  const refresh=assets=>assets.forEach(x=>files.set(x.id,x))
  refresh(initial.files)
- const routed=!!graph.video?.mixNodes
+ const routed=usesMixNodes(graph.video)
  const position=()=>routed?(sdk.routingInfo(sdk.state.graph).fade?data.cross:null):crossPosition(data,inputs.length)
  if(routed)Object.defineProperty(data,'cross',{value:sdk.state.mix,writable:true,enumerable:false})
- const sync=(move=false)=>sdk.command('matrix.set',{move,rows:mixedRows(data,inputs.length,graph.video?.localInputs),master:data.master,cross:routed?null:position()})
+ const sync=(move=false)=>sdk.command('matrix.set',{move,rows:mixedRows(data,inputs.length,usesLocalInputs(graph.video)),master:data.master,cross:routed?null:position()})
  const persist=()=>sdk.signal.aborted?Promise.resolve():sdk.configure(structuredClone({...sdk.state.graph,mixer:graph.mixer,decks:graph.decks,inputs:graph.channels?sdk.state.graph.inputs:inputs,matrixSix:data}))
  await sync()
  if(sdk.state.graph.mixer!==graph.mixer||!graph.channels&&String(sdk.state.graph.inputs)!==String(inputs)||
@@ -79,10 +79,10 @@ export async function performanceSession(sdk,options){
  }
  function dispatch(key,v){
   const [action,a,b]=key.split('.'),i=+a
-  if(graph.video?.localInputs&&['opacity','solo','mute'].includes(action)){
+  if(usesLocalInputs(graph.video)&&['opacity','solo','mute'].includes(action)){
    const id='node:'+a
    const state=sdk.state
-   const slots=state.moduleValues?.['inputs:'+id]??state.graph.video.nodes.find(n=>n.id===a)?.settings.slots
+   const slots=mixSlots(moduleAt(state.graph,id),state.moduleValues)
    const slot=slots?.find(s=>s.key===b)
    if(slot)return sdk.mixInput(id,b,action,action==='opacity'?v:!slot[action])
    return
@@ -111,7 +111,7 @@ export async function performanceSession(sdk,options){
  Object.assign(matrix,{live,listeners,position,dispatch,action:key=>run(()=>action(key)),row:i=>({...rows[i]}),
   set(i,key,value){
    if(!indices.includes(i))return
-   if(graph.video?.localInputs&&['opacity','mute','solo','blend'].includes(key))return
+   if(usesLocalInputs(graph.video)&&['opacity','mute','solo','blend'].includes(key))return
    if(key==='opacity')return changeLevel(i,value)
    if(key==='mute'||key==='solo')return flag(i,key)
    if(key==='blend'&&Object.hasOwn(modes,value)){rows[i].blend=value;mix();return}

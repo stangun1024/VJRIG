@@ -56,6 +56,7 @@ export interface Controls {
  modulate(path:string,mode:'replace'|'multiply'|'add'|'min'|'max',amount:number,signal?:AbortSignal):(()=>void)&{update(value:number):void}
  register(spec:Control & {run(value?:boolean|number):void|Promise<void>,read?():number|boolean|null},signal?:AbortSignal):()=>void
  dispatch(path:string,value?:boolean|number):Promise<void>
+ temporary(path:string,value:boolean|number,signal:AbortSignal):Promise<void>
  list():Control[]
  read(path:string):number|boolean|null
  subscribe<P extends string>(path:P,handler:(value:ControlNotification<P>)=>void,signal?:AbortSignal):()=>void
@@ -695,7 +696,10 @@ export interface PanelShell {
  f():Asset
  cues(asset:Asset):Cue[]
  chosen():Cue|undefined
- save():boolean
+ /** Pass edited asset IDs, [] for settings only, or omit to check all assets. */
+ save(assetIds?:readonly number[]):boolean
+ /** Replace top-level settings only after the host saves them. Excludes graph, files and nextCue. */
+ commitSettings(patch:Record<string,unknown>):boolean
  notice(message:string):void
  modal(title:string,content:string):void
  close():void
@@ -748,7 +752,15 @@ export interface PanelShell {
  updateMix():void
  waveform(asset:Asset):string
 }
+export interface AudioOutputs {
+ devices:LiveState['audio']['devices']
+ readonly outputs:LiveState['audio']['devices']
+ device(id?:string):LiveState['audio']['devices'][number]|undefined
+ conflict(phones:string,program:string,audio:boolean):boolean
+ canMonitor(settings:{phonesDevice?:string,programDevice?:string,audio?:boolean}):boolean
+}
 export interface RendererTools {
+ AudioOutputs:new()=>AudioOutputs
  createChannelModel(options:{buses:string[],columns?:number,defaultBus?:string,disconnected?:string,title?:string,initial?:ChannelState,channel?:ChannelState,fade?:boolean}):ChannelModel
  routingInfo(graph:WorkspaceGraph):RoutingInfo
  item(addon:string,settings?:Settings):DockPanel
@@ -757,12 +769,20 @@ export interface RendererTools {
  overview():LayoutNode
  captureNodes(map:Record<string,HTMLElement|HTMLElement[]|null>):ReturnType<LayoutAdapter['capture']>
  compositor(sdk:EngineSDK,pair?:boolean):Mixer
+ normalizeSearch(value:string):string
+ usesMixNodes(video?:VideoGraph):boolean
+ usesLocalInputs(video?:VideoGraph):boolean
+ /** Match all query terms across fields prepared with normalizeSearch. */
+ searchQuery(value:string):{text:string,terms:readonly string[],matches(fields:readonly string[]):boolean}
  sameData(a:unknown,b:unknown):boolean
  aliasFx(graph:WorkspaceGraph):VideoGraph['nodes'][number]|undefined
  fxSettings(value:Settings,recover?:boolean):FxSettings
  fxFields:Record<string,SettingField>
  neutralFx:FxSettings
  moduleAt(graph:WorkspaceGraph,id:string):WorkspaceGraph['layers'][number]|VideoGraph['nodes'][number]|undefined
+ isMix(node?:{addon:string}):boolean
+ mixSlots(node:VideoGraph['nodes'][number]|undefined,values?:LiveState['moduleValues']):ReadonlyArray<Readonly<MixSlot>>|undefined
+ mixSlotLabel(node:VideoGraph['nodes'][number],key:string,slots?:ReadonlyArray<Readonly<MixSlot>>):string
  labels(graph:WorkspaceGraph,catalog:readonly AddonSpec[]):Map<string,string>
  source(graph:WorkspaceGraph,to:string):string|undefined
  videoPorts(graph:WorkspaceGraph):[string,string][]

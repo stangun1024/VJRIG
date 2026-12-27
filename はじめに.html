@@ -13,11 +13,11 @@ section{padding:38px 0;border-top:1px solid #363949}p,ol{max-width:50em;margin:1
 a{color:#a7eede;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:10px 24px}small{font:700 13px/2 "Segoe UI",sans-serif;color:#a8a1ff;letter-spacing:.09em}
 img{display:block;width:100%;border:1px solid #363949;border-radius:6px}code,pre{font:15px/1.6 Consolas,monospace;color:#93ead7;background:#212631;border-radius:4px;overflow-wrap:anywhere}code{padding:2px 5px}pre{padding:16px;overflow:auto}details{margin-top:20px;border-left:3px solid #8276de;padding-left:16px}summary{cursor:pointer;font-weight:bold}footer{border-top:1px solid #363949}
 </style></head>
-<body><header><b><em>VJ</em> SYSTEM</b>Windows x64　 /　 v0.1.0 Developer Preview 3</header>
+<body><header><b><em>VJ</em> SYSTEM</b>Windows x64　 /　 v0.1.0 Developer Preview 4 ＋ MCP・Video Spectrum</header>
 <main>
-<section><small>QUICK START　 /　 15 MIN</small><h1>自分のボタンで、映像を切り替える</h1>
+<section><small>QUICK START</small><h1>自分のボタンで、映像を切り替える</h1>
 <p>青いリングと橙の格子を再生し、自分だけの切替パネルを作ります。必要なのはWindows PCとテキストエディター。練習映像は無音です。</p>
-<nav><a href="#launch">起動する</a><a href="#play">映像を出す</a><a href="#make">パネルを作る</a><a href="#io">機材をつなぐ</a><a href="#help">困ったとき</a></nav></section>
+<nav><a href="#launch">起動する</a><a href="#play">映像を出す</a><a href="#spectrum">PVの演出を試す</a><a href="#make">パネルを作る</a><a href="#io">機材をつなぐ</a><a href="#codex">Codex を使う</a><a href="#help">困ったとき</a></nav></section>
 <section id="launch"><small>01　 /　 SETUP</small><h2>ZIPをすべて展開する</h2>
 <p>書き込み可能な場所に展開し、<b>VJSystem.cmd</b> をダブルクリックします。初回は「取得して起動」を選びます。GitHubのGyan配布ページからFFmpegとFFprobe（約111 MB）を取得し、SHA-256を照合します。通常は次回からオフラインで起動できます。</p>
 <details><summary>オフラインでの手動配置・取得に失敗した場合</summary>
@@ -34,6 +34,12 @@ img{display:block;width:100%;border:1px solid #363949;border-radius:6px}code,pre
 <section><h2>PHASE 28 を重ねてみる</h2>
 <p>テストトーン8本、白黒マスク8本、オーバーレイFX 8本、3Dモデルの映像4本を収録。全28本が8秒ループで、120 BPM の16拍分です。<b>ノイズ、稲妻、レーザーなどには強い明滅があります。</b></p>
 <p>MATRIX で下の段に3D映像を選び、上の段に白黒マスクを載せて Multiply にするか、光の素材を載せて Screen や Add にしてみましょう。素材管理では「粒子」「青」などのタグを使って絞り込めます。</p></section>
+<section id="spectrum"><small>登録済み外部アドオン</small><h2>PVのように、音で映像を切り抜く</h2>
+<p>「アドオン」→「アドオン管理」→「導入済み」で <b>Video Spectrum</b> が有効か確認します。新規環境では登録済みです。一覧にない場合は「ZIPをインストール」で <a href="Samples/video-spectrum.zip">Samples/video-spectrum.zip</a> を選び、再起動します。</p>
+<ol><li>「ページ編集」でデッキ A を右クリック。「新規モジュールを追加」→「エフェクト」→ <b>Video Spectrum Mask</b> をデッキ A と A/B MIX の間に追加します。</li>
+<li>もう一度右クリックし、「既存モジュールを追加」→ <b>Video Spectrum</b> を置いて保存します。</li>
+<li>同梱映像は無音です。「音声設定」で音が入っている解析入力を選び、パネルの「開始」を押します。「ミラー」で帯が上下に伸び、「停止」で元の映像に戻ります。</li></ol>
+<p><a href="#codex">Codex 連携</a>を開始したら「設定を変えずに vj_plugins で vj.spectrum の登録状態、vj_layout でパネル、vj_routing で配線を確認して」と頼めます。<a href="Samples/video-spectrum/README.md">操作と復旧の手順</a></p></section>
 <section id="make"><small>03　 /　 ADD-ON API 1</small><h2>CUTボタンを改造する</h2>
 <ol><li>Samples の <b>switcher</b> フォルダを作業場所にコピーします。addon.json を開き、id を <code>mydesk.switcher</code>、title を <code>私の切替卓</code> に変更し、UTF-8で保存します。</li>
 <li>「アドオン」→「アドオン管理」→「開発フォルダを登録」でコピー先を選び、導入後に<b>自動反映</b>をオンにします。アドオンは本体と同じ権限で動きます。信頼できるコードだけを導入してください。</li>
@@ -52,7 +58,13 @@ makeButton('AUTO', 'auto')</pre>
 <pre>python Samples/osc.py</pre>
 <p>25%、75%の返信が表示されたら、15秒以内に通常演奏ページのフェーダーを動かします。返信がなければINとOUTの向きを確認してください。終了時はOSCパネルで切断します。</p>
 <p>LEDへの状態出力や楽曲ツールとの接続は <a href="sdk/GUIDE.md">sdk/GUIDE.md</a> をテキストエディターで開いてください。</p></section>
-<section id="help"><small>05　 /　 RECOVERY</small><h2>起動しないとき</h2>
+<section id="codex"><small>05　 /　 MCP</small><h2>Codex に素材を探してもらう</h2>
+<ol><li>初回は <b>Setup-Codex.cmd</b> を実行します。Created または Already configured と出たらキーを押して閉じます。Node.js の追加インストールは不要です。</li>
+<li>展開先を同じ PC の Codex で開き、内容を確認してプロジェクトを信頼します。開いていた場合は Codex を再起動します。</li>
+<li>VJ System の「アドオン」→「入出力・連携」→「外部ツール連携」→「接続設定」で <b>Codex 連携を開始</b>。直接操作はオフのまま設定を閉じます。</li>
+<li>Codex に「vjsystem で青のタグが付いた素材を探して」と頼みます。変更は画面下部の「Codex 提案」で確認します。</li></ol>
+<p>取得した素材名などは AI の会話に含まれます。使い終わったら同じ設定で連携を停止してください。既存設定がある場合や接続できない場合は <a href="sdk/CODEX.md">sdk/CODEX.md</a> をテキストエディターで開きます。</p></section>
+<section id="help"><small>06　 /　 RECOVERY</small><h2>起動しないとき</h2>
 <p>アプリを終了して <b>SafeMode.cmd</b> を開き、直前に変更したアドオンを無効にします。セーフモードを閉じて通常起動します。バックアップと復元は <a href="RECOVERY.md">RECOVERY.md</a> を確認してください。初回の取得に失敗した場合は <a href="#launch">手動配置</a> を使えます。</p>
 <p>この版は自宅での試用向けです。別PC、実機によるMIDIや外部機器との接続、初めての方の所要時間は未検証です。大切なデータは先にバックアップしてください。</p>
 </section>

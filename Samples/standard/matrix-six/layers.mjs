@@ -1,9 +1,10 @@
-import {groupMuted,labels,source,moduleAt} from './model.mjs'
+import {usesLocalInputs} from '../sdk.mjs'
+import {groupMuted,labels,source,moduleAt,isMix,mixSlots} from './model.mjs'
 import {colors,mixer,icon} from './view.mjs'
 import {panel,slider} from './panel.mjs'
 
 export function activate(ctx){
- if(ctx.sdk.state.graph.video?.localInputs)return mixPanel(ctx)
+ if(usesLocalInputs(ctx.sdk.state.graph.video))return mixPanel(ctx)
  const {matrix}=ctx
  const {inputs,indices,data}=matrix,{rows}=data
  const {all,watch}=panel(ctx,()=>'<div class="rack layers"><span>'+icon('layers')+' LAYERS</span>'+
@@ -147,7 +148,7 @@ export function mixPanel(ctx,pinned){
  function update(){
   const {graph:g,moduleValues:v}=sdk.state
   if(previous!==g){
-   const nodes=g.video?.nodes.filter(n=>['video.mix','video.blend'].includes(n.addon))??[]
+   const nodes=g.video?.nodes.filter(isMix)??[]
    id=pinned||ctx.settings.mix||(nodes.length?'node:'+nodes[0].id:'')
    target.replaceChildren(...nodes.map(n=>new Option(n.name,'node:'+n.id)))
    if(!nodes.some(n=>'node:'+n.id===id))target.add(new Option('接続先なし',id))
@@ -155,11 +156,11 @@ export function mixPanel(ctx,pinned){
    target.title=target.selectedOptions[0].text
   }
   const n=moduleAt(g,id)
-  if(!n||!['video.mix','video.blend'].includes(n.addon)){
+  if(!isMix(n)){
    if(previous!==g)rack.textContent='配線 ↗ から MIX を追加してください'
    previous=g;order=null;return
   }
-  const list=v?.['inputs:'+id]??n.settings.slots
+  const list=mixSlots(n,v)
   const signature=list.map(s=>s.key).join()
   if(previous!==g||order!==signature){
    const names=labels(g,sdk.catalog)
