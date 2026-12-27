@@ -1,4 +1,4 @@
-VJ System v0.1.0 Developer Preview
+VJRIG v0.1.0 Developer Preview
 Author: STANGUN (2026)
 
 本体・SDK・作例の STANGUN オリジナルコードと付属文書は 0BSD です。

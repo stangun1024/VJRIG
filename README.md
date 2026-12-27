@@ -1,14 +1,16 @@
-# VJ System
+# VJRIG
 
 **あなたなら、どんなVJ卓を作る？**
 
 左右のジョグで映像のタイミングを合わせる。サビで6層の映像を一気に重ねる。
 
-VJ System は、演奏に合わせてパネルを並べ替え、欲しい機能を AI と一緒にアドオンとして作れる Windows 用 VJ ソフトです。
+VJRIG は、演奏に合わせてパネルを並べ替え、欲しい機能を AI と一緒にアドオンとして作れる Windows 用 VJ ソフトです。
 
-**[Windows x64 版をダウンロード（ZIP・約402 MB）](https://github.com/stangun1024/VJSystem-Releases/releases/download/v0.1.0-preview.4/VJSystem-v0.1.0-win-x64.zip)**　·　[紹介動画（70秒・音あり・MP4）](https://raw.githubusercontent.com/stangun1024/VJSystem-Releases/main/preview.mp4)　·　[リリース情報](https://github.com/stangun1024/VJSystem-Releases/releases/tag/v0.1.0-preview.4)
+**VJ System は VJRIG に改名しました。** 現在配布中の Developer Preview 4 は旧名のままです。ZIP 内の **VJSystem.cmd** から起動してください。今回の改名に伴う再インストールやデータ移行は不要です。
 
-[![紹介動画の抜粋。左から2デッキのクロスフェード、MATRIX 6での映像合成、音に合わせて映像を切り抜くVideo Spectrum](guide/showcase.gif)](https://raw.githubusercontent.com/stangun1024/VJSystem-Releases/main/preview.mp4)
+**[Windows x64 版をダウンロード（ZIP・約402 MB）](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.4/VJSystem-v0.1.0-win-x64.zip)**　·　[紹介動画（70秒・音あり・MP4）](https://raw.githubusercontent.com/stangun1024/VJRIG/main/preview.mp4)　·　[リリース情報](https://github.com/stangun1024/VJRIG/releases/tag/v0.1.0-preview.4)
+
+[![紹介動画の抜粋。左から2デッキのクロスフェード、MATRIX 6での映像合成、音に合わせて映像を切り抜くVideo Spectrum](guide/showcase.gif)](https://raw.githubusercontent.com/stangun1024/VJRIG/main/preview.mp4)
 
 **Developer Preview 4 ｜ MCP・Video Spectrum 同梱**　練習映像30本付き。AI や外部機材がなくても演奏できます。
 
@@ -16,7 +18,7 @@ VJ System は、演奏に合わせてパネルを並べ替え、欲しい機能�
 
 ## 青いリングと橙の格子で、最初のミックス
 
-1. [本体 ZIP](https://github.com/stangun1024/VJSystem-Releases/releases/download/v0.1.0-preview.4/VJSystem-v0.1.0-win-x64.zip) と [照合用の .sha256](https://github.com/stangun1024/VJSystem-Releases/releases/download/v0.1.0-preview.4/VJSystem-v0.1.0-win-x64.zip.sha256) を保存します。PowerShell で `Get-FileHash .\VJSystem-v0.1.0-win-x64.zip` を実行し、値を照合します。GitHub の「Source code」には実行環境が含まれません。
+1. [本体 ZIP](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.4/VJSystem-v0.1.0-win-x64.zip) と [照合用の .sha256](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.4/VJSystem-v0.1.0-win-x64.zip.sha256) を保存します。PowerShell で `Get-FileHash .\VJSystem-v0.1.0-win-x64.zip` を実行し、値を照合します。GitHub の「Source code」には実行環境が含まれません。
 2. ZIP を新しいフォルダにすべて展開し、**はじめに.html** を開きます。**VJSystem.cmd** をダブルクリックして「取得して起動」を選びます。初回は [FFmpeg 9.0.1 と FFprobe](https://github.com/GyanD/codexffmpeg/releases/tag/9.0.1) を取得します（約111 MB）。手動配置の手順もガイドにあります。
 3. 左下の **First Mix** で **A-Orbit** を選び、右下の「A にロード」を押します。次に **B-Grid** を「B にロード」します。
 4. **PROGRAM** の下のフェーダーを左から右へ。中央で青と橙が重なります。端まで動かしたら、**CUT** で瞬時に、**AUTO** でゆっくり切り替えてみてください。
@@ -45,7 +47,7 @@ VJ System は、演奏に合わせてパネルを並べ替え、欲しい機能�
 
 ### Codex で素材を探す・卓を編集する
 
-Codex は別途必要です。展開先で **Setup-Codex.cmd** を実行し、そのフォルダを Codex で開きます。VJ System の「アドオン」→「入出力・連携」→「外部ツール連携」→「接続設定」で **Codex 連携を開始**。最初は「AIに直接操作を許可」をオフにして、変更を保存する前に提案を確認できます。[初回設定・接続確認・解除の手順](sdk/CODEX.md)
+Codex は別途必要です。展開先で **Setup-Codex.cmd** を実行し、そのフォルダを Codex で開きます。VJRIG の「アドオン」→「入出力・連携」→「外部ツール連携」→「接続設定」で **Codex 連携を開始**。最初は「AIに直接操作を許可」をオフにして、変更を保存する前に提案を確認できます。[初回設定・接続確認・解除の手順](sdk/CODEX.md)
 
 ## AI と一緒に、切替卓にボタンを足す
 
@@ -82,7 +84,7 @@ First Mix 以外の PHASE 28 はフルHD・30fps・8秒の MP4 です。120 BPM 
 
 ## 試用にあたって
 
-**自宅で試してくださる方を募集中です。** [作例・機材の報告](https://github.com/stangun1024/VJSystem-Releases/issues/new?template=feedback.md)や[不具合の報告](https://github.com/stangun1024/VJSystem-Releases/issues/new?template=bug.md)で、作った卓や最初につまずいた操作を教えてください。投稿は公開されるので、個人情報、パス、素材名、接続トークンは除いてください。
+**自宅で試してくださる方を募集中です。** [作例・機材の報告](https://github.com/stangun1024/VJRIG/issues/new?template=feedback.md)や[不具合の報告](https://github.com/stangun1024/VJRIG/issues/new?template=bug.md)で、作った卓や最初につまずいた操作を教えてください。投稿は公開されるので、個人情報、パス、素材名、接続トークンは除いてください。
 
 - **ノイズ・稲妻・レーザーなどの練習映像には強い明滅があります。**
 - アドオンは本体と同じ権限で動きます。信頼できるコードだけを導入し、事前にバックアップを取ってください。起動できないときは **SafeMode.cmd** を使います。

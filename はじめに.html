@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>最初の15分 ｜ VJ System v0.1.0</title>
+<title>最初の15分 ｜ VJRIG v0.1.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#111319;color:#eff2f7;font:16px/1.9 "Yu Gothic UI",Meiryo,sans-serif}
 main,header,footer{max-width:1080px;margin:auto;padding:0 5vw}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:26px;color:#b8c0d0;font-size:13px}
@@ -13,12 +13,13 @@ section{padding:38px 0;border-top:1px solid #363949}p,ol{max-width:50em;margin:1
 a{color:#a7eede;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:10px 24px}small{font:700 13px/2 "Segoe UI",sans-serif;color:#a8a1ff;letter-spacing:.09em}
 img{display:block;width:100%;border:1px solid #363949;border-radius:6px}code,pre{font:15px/1.6 Consolas,monospace;color:#93ead7;background:#212631;border-radius:4px;overflow-wrap:anywhere}code{padding:2px 5px}pre{padding:16px;overflow:auto}details{margin-top:20px;border-left:3px solid #8276de;padding-left:16px}summary{cursor:pointer;font-weight:bold}footer{border-top:1px solid #363949}
 </style></head>
-<body><header><b><em>VJ</em> SYSTEM</b>Windows x64　 /　 v0.1.0 Developer Preview 4 ＋ MCP・Video Spectrum</header>
+<body><header><b><em>VJ</em>RIG</b>Windows x64　 /　 v0.1.0 Developer Preview 4 ＋ MCP・Video Spectrum</header>
 <main>
 <section><small>QUICK START</small><h1>自分のボタンで、映像を切り替える</h1>
 <p>青いリングと橙の格子を再生し、自分だけの切替パネルを作ります。必要なのはWindows PCとテキストエディター。練習映像は無音です。</p>
 <nav><a href="#launch">起動する</a><a href="#play">映像を出す</a><a href="#spectrum">PVの演出を試す</a><a href="#make">パネルを作る</a><a href="#io">機材をつなぐ</a><a href="#codex">Codex を使う</a><a href="#help">困ったとき</a></nav></section>
 <section id="launch"><small>01　 /　 SETUP</small><h2>ZIPをすべて展開する</h2>
+<p>VJRIG の旧称は VJ System です。Preview 4 では起動ファイル名と画面に旧称が表示されます。</p>
 <p>書き込み可能な場所に展開し、<b>VJSystem.cmd</b> をダブルクリックします。初回は「取得して起動」を選びます。GitHubのGyan配布ページからFFmpegとFFprobe（約111 MB）を取得し、SHA-256を照合します。通常は次回からオフラインで起動できます。</p>
 <details><summary>オフラインでの手動配置・取得に失敗した場合</summary>
 <p>別のPCで <a href="https://github.com/GyanD/codexffmpeg/releases/download/9.0.1/ffmpeg-9.0.1-essentials_build.zip">FFmpeg 9.0.1 essentials ZIP</a> を取得します。配布元のZIPのSHA-256は <code>fec81ae03971d9dd4be3ebe02e263bd2ec1d789483f931bdba5f5715e65da2e9</code> です。</p>
@@ -61,7 +62,7 @@ makeButton('AUTO', 'auto')</pre>
 <section id="codex"><small>05　 /　 MCP</small><h2>Codex に素材を探してもらう</h2>
 <ol><li>初回は <b>Setup-Codex.cmd</b> を実行します。Created または Already configured と出たらキーを押して閉じます。Node.js の追加インストールは不要です。</li>
 <li>展開先を同じ PC の Codex で開き、内容を確認してプロジェクトを信頼します。開いていた場合は Codex を再起動します。</li>
-<li>VJ System の「アドオン」→「入出力・連携」→「外部ツール連携」→「接続設定」で <b>Codex 連携を開始</b>。直接操作はオフのまま設定を閉じます。</li>
+<li>VJRIG の「アドオン」→「入出力・連携」→「外部ツール連携」→「接続設定」で <b>Codex 連携を開始</b>。直接操作はオフのまま設定を閉じます。</li>
 <li>Codex に「vjsystem で青のタグが付いた素材を探して」と頼みます。変更は画面下部の「Codex 提案」で確認します。</li></ol>
 <p>取得した素材名などは AI の会話に含まれます。使い終わったら同じ設定で連携を停止してください。既存設定がある場合や接続できない場合は <a href="sdk/CODEX.md">sdk/CODEX.md</a> をテキストエディターで開きます。</p></section>
 <section id="help"><small>06　 /　 RECOVERY</small><h2>起動しないとき</h2>

@@ -1,4 +1,4 @@
-/** VJ System SDK preview 0.1. All times are integer microseconds. */
+/** VJRIG SDK preview 0.1. All times are integer microseconds. */
 export interface CueInput {
   name:string
   startUs:number

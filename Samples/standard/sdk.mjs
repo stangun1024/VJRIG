@@ -1,4 +1,4 @@
-// VJ System public renderer helpers (API 1)
+// VJRIG public renderer helpers (API 1)
 export const {
  AudioOutputs,
  aliasFx,

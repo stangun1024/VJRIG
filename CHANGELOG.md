@@ -1,10 +1,14 @@
 # 変更履歴
 
+## 製品名と配布先の変更
+
+**VJ System は VJRIG に改名しました。** 現在配布中の Developer Preview 4 は旧名のままです。ZIP 内の **VJSystem.cmd** から起動してください。今回の改名に伴う再インストールやデータ移行は不要です。
+
 ## v0.1.0 Developer Preview 4
 
 - PV の [Video Spectrum](Samples/video-spectrum/README.md) を登録済み外部アドオンとして追加しました。初期レイアウトや既存環境は変更しません。[手動導入用 ZIP](Samples/video-spectrum.zip) とソースも同梱しています。
 - MCP サーバーと、展開先専用の Codex 設定を作る `Setup-Codex.cmd` を追加しました。[接続手順](sdk/CODEX.md)に沿って、素材の検索や配置変更を依頼できます。初期設定では、変更は VJ System 上で確認してから保存します。
-- [紹介動画（70秒・音あり）](https://raw.githubusercontent.com/stangun1024/VJSystem-Releases/main/preview.mp4)と初回ガイドを更新しました。
+- [紹介動画（70秒・音あり）](https://raw.githubusercontent.com/stangun1024/VJRIG/main/preview.mp4)と初回ガイドを更新しました。
 
 ## v0.1.0 Developer Preview 3
 

@@ -1,4 +1,4 @@
-"""Python 3.10+ | VJ System v0.1.0 | localhost only."""
+"""Python 3.10+ | VJRIG v0.1.0 | localhost only."""
 import argparse
 import socket
 import struct
