@@ -32,7 +32,9 @@ export function activate({addon,root,sdk,links,settings,change,subscribe,signal}
    if(settings.source!==select.value)change({source:select.value})
    await run('start',{id:select.value,level:+range.value})
   })
-  range.value=active(id)?sdk.state.io[id].level:settings.level??100
+  const {video}=sdk.state.graph
+  const wired=video?.localInputs&&video.nodes.some(n=>n.addon===id&&video.links.some(l=>l.from==='node:'+n.id+'.out'))
+  range.value=active(id)?sdk.state.io[id].level:settings.level??(wired?0:100)
   pct.textContent=range.value+'%'
   range.oninput=()=>{
    pct.textContent=range.value+'%'

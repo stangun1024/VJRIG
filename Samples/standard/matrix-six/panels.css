@@ -5,6 +5,45 @@
 .rack{display:grid;grid-template-rows:33px repeat(var(--rows),minmax(0,1fr));gap:5px}
 .rack>span{display:flex;align-items:center;gap:6px;padding-left:7px;color:#bac2d6;font-size:11px;font-weight:bold}
 .layers{min-width:178px}
+.mix-panel{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mix-head{display:flex;align-items:center;gap:5px;min-height:33px;padding:0 29px 0 6px;color:#bac2d6;font-size:11px}
+.mix-head select,.mix-head button,.mix-cross button{padding:0 4px;height:23px;border-radius:4px}
+.mix-head select{flex:1;text-overflow:ellipsis;color:#e6e9f2}
+.mix-head select:disabled{opacity:1;appearance:none;background:none;border:0;cursor:default}
+.mix-panel .module-preview{align-self:center;width:100%;height:clamp(48px,40cqh,56.25cqw);object-fit:contain;background:#08090c;flex:none}
+:host([data-preview-off]) .module-preview{display:none}
+.input-rack{display:grid;flex:1;grid-template-rows:repeat(var(--rows),minmax(54px,1fr));gap:5px;padding:0}
+.input-rack .mixer{padding:2px 5px;gap:3px;container-type:size}
+.input-rack .input-preview{display:none}
+.input-rack .mixer:has(.input-preview){position:relative}
+@container (min-width:360px) and (min-height:83px){
+ :host(:not([data-preview-off])) .input-rack .input-preview{display:block;position:absolute;width:31%;left:8px;top:50%;transform:translateY(-50%);aspect-ratio:16/9;max-height:90%;object-fit:contain;background:#08090c;border-radius:3px}
+ :host(:not([data-preview-off])) .mixer:has(.input-preview) .line{margin-left:35%;margin-right:6px}
+ .input-rack .pick,.input-rack .pick b{font-size:14px}
+ .input-rack .line+.line{margin-top:7px}
+}
+.input-rack .line{gap:3px}
+.input-rack .pick{font-size:12px;letter-spacing:0;gap:4px}
+.input-rack .pick b{font-size:14px;margin:0}
+.input-rack .move{width:19px;height:21px;padding:0;color:#bdc7dc;font-size:12px}
+.input-rack .ms{width:23px}
+.input-rack .silenced :is(input,output,select){opacity:.5}
+.input-rack .mix-cross{font:12px var(--mono);padding:4px;gap:5px}
+/* Keep the crossfader in view on short, pinned A/B panels. The inputs stay scrollable. */
+@container (max-height:100px){
+ .mix-panel:has(>.module-preview):has(.mix-cross)>.module-preview{display:none}
+ .mix-panel:has(>.module-preview)>.input-rack:has(.mix-cross){
+  order:-1;flex:none;min-width:0;grid-template-rows:auto repeat(var(--rows),54px)
+ }
+ .mix-panel:has(>.module-preview) .mix-cross{grid-row:1;flex-wrap:wrap}
+ .mix-panel:has(>.module-preview) .mix-cross input{flex-basis:40px}
+}
+@container (max-width:215px){.mix-head strong{display:none}}
+@media(max-height:900px){
+ .mix-panel,.input-rack{gap:3px}
+ .mix-head{min-height:28px}
+ .input-rack{grid-template-rows:repeat(var(--rows),minmax(47px,1fr))}
+}
 .sources{min-width:104px}
 .monitor.selected,.mixer.selected{border-color:var(--tone)}
 .mixer.groupMuted{background:#32232e}

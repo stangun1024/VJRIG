@@ -4,10 +4,10 @@ import {performanceSession} from './layer-session.mjs'
 function bindingsFor(bindings,old,channels){
  const result={}
  for(const [id,key] of Object.entries(bindings??{})){
-  const m=/^(hold\.flash|clip|mute|solo|opacity|volume)\.(\d+)(.*)$/.exec(key)
+  const m=/^(hold\.flash|clip|mute|solo|opacity|volume)\.(\d+)(\.\d+)?$/.exec(key)
   if(!m){result[id]=key;continue}
   const i=channels.findIndex(c=>c.deck===old[+m[2]]?.deck)
-  if(i>=0)result[id]=m[1]+'.'+i+m[3]
+  if(i>=0)result[id]=m[1]+'.'+i+(m[3]??'')
  }
  return result
 }

@@ -111,11 +111,14 @@ export type ModuleValueChange =
 export interface MixSlot {
  key:string
  deck?:string
+ mute?:boolean
+ solo?:boolean
  opacity:number
  blend:string
 }
 export interface VideoGraph {
  mixNodes?:boolean
+ localInputs?:boolean
  autoMix?:string
  primary?:string
  disconnected?:string[]
@@ -302,6 +305,7 @@ export interface LiveState {
  deck:Record<string,LiveDeck>
  readonly fx:Readonly<FxSettings & {black:boolean}>
  readonly moduleValues:{
+  readonly [id:`inputs:${VideoNodeRef}`]:ReadonlyArray<Readonly<MixSlot>>|undefined
   readonly [id:VideoNodeRef]:Readonly<FxSettings>|number|undefined
   readonly [id:LayerRef]:number|undefined
  }
@@ -476,6 +480,9 @@ export interface ControllerSDK {
  resize(graph:WorkspaceGraph,count:number):WorkspaceGraph
  configure(graph:WorkspaceGraph):Promise<void>
  switchUI(ui:string,options?:Settings):Promise<boolean>
+ mixInput(node:VideoNodeRef,key:string,field:'opacity'|'move',value:number):Promise<void>
+ mixInput(node:VideoNodeRef,key:string,field:'mute'|'solo',value:boolean):Promise<void>
+ mixInput(node:VideoNodeRef,key:string,field:'blend',value:string):Promise<void>
  command(op:'play',value:Cue,deck:string):Promise<void>
  command(op:'load',value:{assetId:number,cueId?:number,confirmed?:boolean},deck:string):Promise<boolean|undefined>
  command(op:'play'|'start'|'pause'|'listen'|'loop'|'lock',value:null,deck:string):Promise<void>
@@ -776,7 +783,7 @@ export interface RendererTools {
  groupAt(data:MatrixData,index:number):number
  groupMuted(data:MatrixData,index:number):boolean
  waiting(data:MatrixData,index:number,cross:number|null):boolean
- mixedRows(data:MatrixData,count:number):Settings[]
+ mixedRows(data:MatrixData,count:number,localInputs?:boolean):Settings[]
  crossPosition(data:MatrixData,count:number):number|null
  busLevel(index:number,cross:number|null):number
  level(rows:Settings[],index:number):number

@@ -3,9 +3,10 @@ import {tick} from './shared.mjs'
 
 export function activate(ctx){
  const {matrix,root}=ctx
- const ranges=[['opacity','不透明度',0,100,'%'],...controls]
+ const local=ctx.sdk.state.graph.video?.localInputs
+ const ranges=local?controls:[['opacity','不透明度',0,100,'%'],...controls]
  root.innerHTML='<div class="line"><select aria-label="対象レイヤー"></select><strong></strong></div>'+
-  '<div class="line"><button data-key="mute">ミュート</button><button data-key="solo">ソロ</button><button data-key="mirror">ミラー</button></div>'+
+  '<div class="line">'+(local?'':'<button data-key="mute">ミュート</button><button data-key="solo">ソロ</button>')+'<button data-key="mirror">ミラー</button></div>'+
   ranges.map(([key,label,min,max])=>'<label class="line">'+label+'<input type="range" min="'+min+'" max="'+max+'" data-key="'+key+'"><output></output></label>').join('')
  const select=root.querySelector('select'),label=root.querySelector('strong')
  select.add(new Option('選択段に追従','follow'))

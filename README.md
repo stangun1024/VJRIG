@@ -1,4 +1,4 @@
-# VJ System v0.1.0 Developer Preview 2
+# VJ System v0.1.0 Developer Preview 3
 
 自分専用の映像切替卓を作ってみませんか。VJ Systemは、AI開発時代のカスタマイズ可能なVJ基盤システムです
 
@@ -6,7 +6,7 @@
 
 ## ダウンロード
 
-1. このリポジトリの [Developer Preview 2](https://github.com/stangun1024/VJSystem-Releases/releases/tag/v0.1.0-preview.2) の **Assets** で **VJSystem-v0.1.0-win-x64.zip** を選びます。GitHub の Source code には実行環境が含まれません。30秒の無音の紹介映像は公開リポジトリ直下の preview.mp4 です。
+1. このリポジトリの [Developer Preview 3](https://github.com/stangun1024/VJSystem-Releases/releases/tag/v0.1.0-preview.3) の **Assets** で **VJSystem-v0.1.0-win-x64.zip** を選びます。GitHub の Source code には実行環境が含まれません。30秒の無音の紹介映像は公開リポジトリ直下の preview.mp4 です。
 2. 同じ場所にある .sha256 と照合し、ZIPをすべて展開します。開発用Node.jsは不要です。
 3. 展開した **はじめに.html** をブラウザーで開き、**VJSystem.cmd** を実行します。初回は素材処理用のFFmpeg 9.0.1とFFprobeを [Gyanの配布元](https://github.com/GyanD/codexffmpeg/releases/tag/9.0.1) から直接取得します（約111 MB）。オフライン用の手動配置もガイドに記載しています。
 4. 初回は左下のプレイリスト **First Mix** を開き、A-Orbit を A に、B-Grid を B にロードします。CUT で切り替えてみてください。

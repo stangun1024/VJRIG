@@ -12,16 +12,16 @@ export function activate(){
    if(mix)return ({target:ctx,inputs})=>{
     const {width:w,height:h}=ctx.canvas
     const ab=mix.ab
-    const p=ab?mix.amount()/100:0
     ctx.fillStyle='#000';ctx.fillRect(0,0,w,h)
-    for(const [i,s] of slots.entries()){
+    for(const s of mix.slots){
+     const i=mix.index(s.key)
      const r=mix.strip(i)
-     const alpha=(r?.alpha??1)*s.opacity/100*(ab?(i?p:1-p):1)
+     const alpha=mix.weight(i)
      if(!alpha)continue
      ctx.save()
      try{
       ctx.globalAlpha=alpha
-      ctx.globalCompositeOperation=ab?'lighter':s.blend==='source-over'?r?.blend??s.blend:s.blend
+      ctx.globalCompositeOperation=ab?'lighter':s.blend
       ctx.filter=r?.filter||'none'
       const z=(r?.zoom??100)/100
       ctx.translate(w/2,h/2)

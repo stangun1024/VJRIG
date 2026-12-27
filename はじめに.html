@@ -13,7 +13,7 @@ section{padding:38px 0;border-top:1px solid #363949}p,ol{max-width:50em;margin:1
 a{color:#a7eede;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:10px 24px}small{font:700 13px/2 "Segoe UI",sans-serif;color:#a8a1ff;letter-spacing:.09em}
 img{display:block;width:100%;border:1px solid #363949;border-radius:6px}code,pre{font:15px/1.6 Consolas,monospace;color:#93ead7;background:#212631;border-radius:4px;overflow-wrap:anywhere}code{padding:2px 5px}pre{padding:16px;overflow:auto}details{margin-top:20px;border-left:3px solid #8276de;padding-left:16px}summary{cursor:pointer;font-weight:bold}footer{border-top:1px solid #363949}
 </style></head>
-<body><header><b><em>VJ</em> SYSTEM</b>Windows x64　 /　 v0.1.0 Developer Preview 2</header>
+<body><header><b><em>VJ</em> SYSTEM</b>Windows x64　 /　 v0.1.0 Developer Preview 3</header>
 <main>
 <section><small>QUICK START　 /　 15 MIN</small><h1>自分のボタンで、映像を切り替える</h1>
 <p>青いリングと橙の格子を再生し、自分だけの切替パネルを作ります。必要なのはWindows PCとテキストエディター。練習映像は無音です。</p>
@@ -37,7 +37,7 @@ img{display:block;width:100%;border:1px solid #363949;border-radius:6px}code,pre
 <section id="make"><small>03　 /　 ADD-ON API 1</small><h2>CUTボタンを改造する</h2>
 <ol><li>Samples の <b>switcher</b> フォルダを作業場所にコピーします。addon.json を開き、id を <code>mydesk.switcher</code>、title を <code>私の切替卓</code> に変更し、UTF-8で保存します。</li>
 <li>「アドオン」→「アドオン管理」→「開発フォルダを登録」でコピー先を選び、導入後に<b>自動反映</b>をオンにします。アドオンは本体と同じ権限で動きます。信頼できるコードだけを導入してください。</li>
-<li>パフォーマンスに戻って「ページ編集」を押し、左上のデッキAの映像を選びます。「追加するパネル」で私の切替卓、位置に「下」を指定し、「＋ 追加」→「保存・ロック」。</li></ol>
+<li>パフォーマンスに戻って「ページ編集」を押し、左上のデッキAの映像を右クリックします。追加位置を「下」にして「新規モジュールを追加」→「私の切替卓」を選び、ページバー右端の「保存・ロック」を押します。</li></ol>
 <a href="guide/edit.png"><img src="guide/edit.png" alt="左上の映像の下に私の切替卓を追加した編集画面"></a>
 <p>main.mjs 内の <code>makeButton('CUT', 'cut')</code> を次の2行に変え、保存します。新しい「切替」と「AUTO」を押し、映像とA/Bの比率が変わったら成功です。</p>
 <pre>makeButton('切替', 'cut')

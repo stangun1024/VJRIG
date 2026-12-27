@@ -13,15 +13,27 @@ export function midiControls({bindings,save,act,notify,dialog,body,indices,colum
   if(momentary.delete(id))live.press(id,null)
   held.delete(id)
  }
- const targets=[['master','MASTER'],['black','暗転'],...columns.map(j=>['col.'+j,'列 '+num(j+1)]),
+ const common=[['master','MASTER'],['black','暗転'],...columns.map(j=>['col.'+j,'列 '+num(j+1)]),
   ['logo.show','選択ロゴを送出'],['logo.hide','ロゴを消す'],
   ...Object.entries(effects).map(([key,label])=>['hold.'+key,'HOLD · '+label]),
   ...indices.map(i=>['volume.'+i,'L'+(i+1)+'　音量']),
   ...indices.map(i=>['hold.flash.'+i,'HOLD · L'+(i+1)+' を一時表示']),
   ...(sdk.state.graph.channels||indices.length>3?[['cross','グループ A / B フェーダー'],['toA','A側へ切替'],['toB','B側へ切替']]:[]),
   ['group.2','背景全体 ミュート'],['group.0','グループ A ミュート'],...(sdk.state.graph.channels||indices.length>3?[['group.1','グループ B ミュート']]:[]),
-  ...[...indices].reverse().flatMap(i=>['opacity','solo','mute',...columns.map(j=>'clip.'+i+'.'+j)].map((k,n)=>
-   [n<3?k+'.'+i:k,'L'+(i+1)+'　'+(['不透明度','ソロ','ミュート'][n]??'クリップ '+num(n-2))]))]
+  ...[...indices].reverse().flatMap(i=>columns.map(j=>['clip.'+i+'.'+j,'L'+(i+1)+'　クリップ '+num(j+1)]))]
+ const strip=(key,title)=>['opacity','solo','mute'].map((k,n)=>[k+'.'+key,title+'　'+['不透明度','ソロ','ミュート'][n]])
+ let mappedVideo,targets
+ function mappings(){
+  const {video}=sdk.state.graph
+  if(targets&&mappedVideo===video)return targets
+  mappedVideo=video
+  const rows=video?.localInputs?video.nodes.flatMap(n=>['video.mix','video.blend'].includes(n.addon)?
+   n.settings.slots.flatMap((s,i)=>strip(n.id+'.'+s.key,esc(n.name)+' ・ '+(n.addon==='video.blend'?'AB'[i]:i+1))):[]):
+   indices.flatMap(i=>strip(i,'L'+(i+1)))
+  const orphaned=video?.localInputs?[...new Set(Object.values(bindings))].filter(k=>/^(opacity|mute|solo)\.\d+$/.test(k))
+   .map(k=>[k,'旧 L'+(+k.split('.')[1]+1)+' ・ '+k.split('.')[0]+'（要再割り当て）']):[]
+  return targets=[...common,...rows,...orphaned]
+ }
  const continuous=key=>key==='master'||key==='cross'||key.startsWith('opacity.')||key.startsWith('volume.')
  function input(event){
   if(!port||event.target!==port)return
@@ -41,7 +53,7 @@ export function midiControls({bindings,save,act,notify,dialog,body,indices,colum
    }
    return
   }
-  if(!sdk.performanceInputReady()||!targets.some(([target])=>target===key))return
+  if(!sdk.performanceInputReady()||!mappings().some(([target])=>target===key))return
   if(/^(col|clip)\./.test(key)&&!sdk.clipsVisible()&&!sdk.backgroundMidi())return
   if(continuous(key))return act(key,Math.round(value*100/127))
   if(!down||held.has(id))return
@@ -60,9 +72,10 @@ export function midiControls({bindings,save,act,notify,dialog,body,indices,colum
   const box=body.querySelector('#mapping')
   if(!box)return
   const y=body.scrollTop
-  box.innerHTML=port?targets.map(([key,title])=>{
+  box.innerHTML=port?mappings().map(([key,title])=>{
    const id=Object.keys(bindings).find(id=>bindings[id]===key&&JSON.parse(id)[0]===port.id)
-   return '<div class="midiLine">'+title+'<button data-learn="'+key+'">'+(learn===key?'入力待ち':id?esc(JSON.parse(id)[1]):'割り当て')+'</button><button data-unmap="'+key+'" '+(id?'':'disabled')+'>解除</button></div>'
+   const old=sdk.state.graph.video?.localInputs&&/^(opacity|mute|solo)\.\d+$/.test(key)
+   return '<div class="midiLine">'+title+'<button data-learn="'+key+'" '+(old?'disabled':'')+'>'+(learn===key?'入力待ち':id?esc(JSON.parse(id)[1]):'割り当て')+'</button><button data-unmap="'+key+'" '+(id?'':'disabled')+'>解除</button></div>'
   }).join(''):''
   body.scrollTop=y
  }

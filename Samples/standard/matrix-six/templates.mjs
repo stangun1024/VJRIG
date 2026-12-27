@@ -6,7 +6,6 @@ export const withToolbar=tree=>split('y',.06,unit('toolbar'),tree)
 export const matrixTemplates={
   pageName:'MATRIX',page:{id:'matrix',title:'Matrix'},session:'layers',
   setup:{decks:6,buses:['A','A','A','B','B','B'],mode:'stack',mix:50},
-  variants:[{id:'hybrid',title:'ハイブリッド（MATRIX・アニクラ）',pageName:'ハイブリッド',build:()=>matrixTemplates.presets['MATRIX・アニクラ']()}],
   upgrade:withToolbar,
   presets:{
    'MATRIX・アニクラ'(){
