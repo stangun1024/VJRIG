@@ -1,0 +1,23 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {signals:{transform,combine}}=require('../desktop/base/components.mjs').components
+test('scale, invert, curve, thresholds, reset and time-based smoothing',()=>{
+ const cc=transform({inputMax:127,min:20,max:80,invert:true,step:5})
+ assert.deepEqual([cc(0),cc(64),cc(128)],[80,50,20])
+ assert.equal(transform({gain:2,curve:2})(.5),.5)
+ assert.equal(transform({deadZone:.1})(.54),.5)
+ assert.equal(transform({threshold:.5})(.5),true)
+ const smooth=transform({smoothing:100})
+ assert.equal(smooth(0,0),0)
+ assert.ok(Math.abs(smooth(1,100)-.63212)<.0001)
+ assert.equal(smooth(null),null)
+ assert.equal(smooth(.5,105),.5)
+ assert.throws(()=>transform({inputMax:0}))
+ assert.throws(()=>transform()(NaN))
+})
+test('compose values without changing base',()=>{
+ assert.equal(combine('multiply',.5,.4),.2)
+ assert.equal(combine('add',.9,.3),1)
+ assert.equal(combine('min',.9,.3),.3)
+ assert.throws(()=>combine('other',1,1))
+})

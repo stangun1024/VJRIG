@@ -1,0 +1,31 @@
+.contextLayer:popover-open {
+ position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ margin:0;padding:0;border:none;background:transparent;overflow:hidden;color-scheme:dark;
+}
+.contextLayer [role=menu] {
+ position:absolute;box-sizing:border-box;width:244px;max-width:calc(100vw - 12px);
+ max-height:calc(100vh - 12px);overflow:auto;padding:5px;
+ border:1px solid #474b59;border-radius:9px;background:#20222b;color:#f1f2f6;
+ box-shadow:0 10px 32px #0009;font:13px "Segoe UI","Yu Gothic UI",Meiryo,sans-serif;
+}
+.contextLayer strong,.contextLayer button {
+ display:block;box-sizing:border-box;width:100%;overflow:hidden;white-space:nowrap;
+ text-overflow:ellipsis;text-align:left;padding:0 11px;
+}
+.contextLayer strong {color:#b5bbcf;font-size:12px;line-height:29px}
+.contextLayer button {
+ color:inherit;font:inherit;font-weight:600;background:transparent;cursor:pointer;
+ border:0;border-radius:5px;height:32px;transform:none;
+}
+.contextLayer button.group {margin-top:9px;box-shadow:0 -5px 0 -4px #464958}
+.contextLayer button.danger {color:#ff9aab}
+.contextLayer button:hover,.contextLayer button:focus-visible {background:#393c51;outline:none}
+.contextLayer button:focus-visible {box-shadow:inset 3px 0 #a896ff}
+.contextLayer [aria-haspopup=menu]{position:relative;padding-right:29px}
+.contextLayer [aria-haspopup=menu]:after{content:"";position:absolute;right:14px;top:13px;width:6px;height:6px;border:solid #bdb6dc;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.contextLayer [aria-expanded=true]{color:#e2d9ff;background:#42365f}
+.contextPositions{display:flex;align-items:center;gap:3px;margin:5px 4px 1px;border-top:1px solid #414554;padding:7px 0 2px}
+.contextPositions span{font-size:11px;white-space:nowrap;color:#b5bbcf;margin:0 3px}
+.contextLayer .contextPositions button{flex:1;width:auto;min-width:0;padding:0 3px;text-align:center;height:26px;font-size:12px;background:#303340;transition:none}
+.contextLayer .contextPositions button:is(:hover,:focus-visible){background:#474b63}
+.contextLayer .contextPositions button[aria-pressed=true]{color:#211b30;background:#b9a3ff}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "id": "example.beat-display",
+      "title": "BPM・拍カウンター",
+      "version": "1.1.0",
+      "url": "beat-display.zip",
+      "sha256": "9b6c0e0e1863497ae5101b11552c0e790f32f260bcee2154d24367d90b37c8a8"
+    }
+  ]
+}

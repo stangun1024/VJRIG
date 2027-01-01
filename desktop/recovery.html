@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>VJRIG — セーフモード</title>
+<style>
+body{background:#15181e;color:#edf0f5;font:14px/1.65 "Yu Gothic UI",sans-serif;margin:30px}
+h1{font-size:24px;margin:0}h2{font-size:16px;margin:26px 0 8px}p{color:#bcc8da}button{font:inherit;background:#333b48;color:inherit;border:1px solid #506077;border-radius:5px;padding:5px 12px;cursor:pointer}button:hover{background:#455570}button:focus-visible{outline:2px solid #70dcca}
+li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #39414c}ul{padding:0}small{display:block;color:#94a6bd}li div{overflow-wrap:anywhere;flex:1}li button{color:#ffcf97}
+pre{background:#0e1116;padding:12px;overflow:auto;max-height:160px}#error{color:#ffc18a}
+</style></head><body>
+<h1>セーフモード</h1>
+<p>追加アドオンの実行を停止しています。直前に変更したアドオンを無効にして、この画面を閉じてから通常起動してください。</p>
+<div role="alert" id="error"></div>
+<h2>登録済みのアドオン</h2><ul></ul>
+<h2>最近の読み込み記録</h2>
+<p>下ほど新しい記録です。load は開始、loaded は完了、error はエラーを示します。最後の記録は原因を調べる手掛かりです。</p>
+<pre></pre>
+<button id="export">診断ログを書き出す</button> <button id="folder">保存フォルダを開く</button>
+<p>ログには版、日時（UTC）、処理の種類、アドオンIDを記録します。共有前にIDを確認してください。</p>
+<script src="recovery.js"></script></body></html>

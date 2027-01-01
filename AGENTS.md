@@ -1,5 +1,12 @@
 # VJRIG を扱うAIエージェントへ
 
+## 本体ソースを扱うとき
+
+- [開発手順](CONTRIBUTING.md)と対象のテストを読みます。macOS では [移植メモ](MACOS.md)も参照してください。
+- 操作画面は `desktop/base/controller.mjs`、映像処理は `desktop/base/engine.mjs`、OS との接続は `desktop/main.cjs` から追えます。標準アドオン本体は `desktop/addons/` にあります。`Samples/standard/` は外部パッケージ用の作例です。
+- ソース版は `npm start` で起動します。通常は `.runs/dev/` が保存先です。配布版のプロファイルや個人の素材をテストに使わないでください。
+- 本体の修正後は関連テストを実行し、実機で確認した環境と未確認の範囲を報告してください。以下の初回登録の説明は配布 ZIP に適用されます。
+
 ## 登録済み外部アドオンを確認するとき
 
 PV 作例 [Video Spectrum](Samples/video-spectrum/README.md) は新規環境の初回に外部パッケージとして登録されます。確認だけの依頼では変更を加えず、MCP の `vj_plugins` で `packages` 内の `vj.spectrum` の有効状態・再起動待ちと、`workspace` 内の `vj.spectrum.mask`、`vj.spectrum.panel` を確認します。配置は `vj_layout`、配線は `vj_routing` で別々に確認してください。未配置でも登録済みの場合があります。

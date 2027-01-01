@@ -1,0 +1,14 @@
+node_modules/
+runtime/
+.runs/
+.codex/
+.env
+.env.*
+*.sqlite*
+*.log
+codex-session.json
+addon-store/
+.DS_Store
+/build/
+/dist/
+/Samples/Videos/

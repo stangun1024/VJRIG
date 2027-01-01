@@ -1,0 +1,29 @@
+{
+  "name": "vj-system",
+  "productName": "VJRIG",
+  "version": "0.1.0",
+  "vjPreview": 6,
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node scripts/start.cjs",
+    "setup:media": "node scripts/media.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:core": "node --test tests/graph.test.cjs tests/mix-nodes.test.cjs tests/video-graph.test.cjs tests/controls.test.cjs tests/standard.test.cjs"
+  },
+  "dependencies": {
+    "@elgato-stream-deck/node": "7.9.0",
+    "semver": "7.8.6",
+    "ws": "8.23.4",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "electron": "44.4.1"
+  },
+  "license": "0BSD",
+  "engines": {
+    "node": ">=24"
+  }
+}

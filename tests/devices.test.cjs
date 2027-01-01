@@ -1,0 +1,35 @@
+const test=require('node:test'),assert=require('node:assert/strict'),dgram=require('node:dgram')
+const {once,EventEmitter}=require('node:events')
+const {createOSC,decode,encode}=require('../desktop/osc.cjs')
+test('UDP loopback: command, state, invalid packets and port cleanup',{timeout:4000},async t=>{
+ const peer='127.0.0.1',socket=dgram.createSocket('udp4'),temp=dgram.createSocket('udp4')
+ socket.bind(0,peer);await once(socket,'listening')
+ temp.bind(0,peer);await once(temp,'listening')
+ const input=temp.address().port
+ temp.close();await once(temp,'close')
+ const result=Promise.withResolvers(),osc=createOSC((...a)=>result.resolve(a))
+ t.after(()=>{socket.close();osc.stop()})
+ const config={peer,input,output:socket.address().port}
+ await osc.action('a','start',config)
+ socket.send(Buffer.from('/vj/cmd/mixer/cut\0\0\0,\0\0\0'),input,peer)
+ assert.deepEqual(await result.promise,['a','osc',{path:'/vj/cmd/mixer/cut'}])
+ const msg=once(socket,'message')
+ const path='/vj/state/fx/invert'
+ await osc.action('a','send',{path,value:true})
+ assert.deepEqual((await msg)[0],encode(path,true))
+ assert.equal(decode(encode(path,true)),undefined)
+ for(const b of [Buffer.alloc(0),Buffer.alloc(80),Buffer.from('/vj/cmd/'),Buffer.alloc(512)])assert.equal(decode(b),undefined)
+ await osc.action('a','stop')
+ await osc.action('b','start',config)
+})
+test('Stream Deck driver, feedback and cleanup',async()=>{
+ const seen=[],deck=new EventEmitter(),key={type:'button',index:2,feedbackType:'lcd'}
+ Object.assign(deck,{modelInfo:{controls:[key]},fillKeyColor:(...a)=>seen.push(a),clearPanel(){},close(){seen.push('closed')}})
+ const api=require('../desktop/stream-deck.cjs')((...a)=>seen.push(a),()=>({listStreamDecks:async()=>[{path:'mock'}],openStreamDeck:async()=>deck}))
+ assert.deepEqual(await api.action('id','start','mock'),[2])
+ deck.emit('down',key)
+ await api.action('id','color',{index:2,on:true})
+ await api.stop()
+ deck.emit('down',key)
+ assert.deepEqual(seen,[['id','key',2],[2,20,185,128],'closed'])
+})

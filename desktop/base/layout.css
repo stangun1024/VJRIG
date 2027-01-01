@@ -1,0 +1,102 @@
+#performance.workspace-stage{overflow:hidden}
+body:has(#performance.workspace-stage:not([hidden])){min-height:0;overflow:hidden}
+.dk-shell{display:flex;flex-direction:column;height:100%;min-height:0;min-width:0;overflow:hidden;gap:5px;color:#e4e8f1;background:#101218;font:13px "Segoe UI","Yu Gothic UI",sans-serif;--dk-accent:#b9a3ff}
+.dk-shell *{box-sizing:border-box}
+.dk-shell [hidden],.dk-park{display:none!important}
+.dk-stage{flex:1;min-height:0;min-width:0;overflow:auto}
+.dk-stage>.dk-group,.dk-stage>.dk-split{height:100%;width:100%}
+.dk-split,.dk-group,.dk-contents,.dk-body{min-width:0;min-height:0;position:relative}
+.dk-split{display:grid;overflow:hidden}
+.dk-x{grid-template-rows:minmax(0,1fr);grid-template-columns:var(--tracks)}
+.dk-y{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--tracks)}
+.dk-divider{position:relative;touch-action:none;background:#101218}
+.dk-editing .dk-x>.dk-divider{cursor:col-resize}
+.dk-editing .dk-y>.dk-divider{cursor:row-resize}
+.dk-editing .dk-divider{background:#363949}
+.dk-editing .dk-divider:hover,.dk-editing .dk-divider:focus{background:var(--dk-accent)}
+.dk-shell:not(.dk-editing) .dk-divider{pointer-events:none}
+.dk-group{display:flex;flex-direction:column;border-radius:6px;background:#171a21;overflow:hidden}
+.dk-tabs,.dk-tools,.dk-preset{display:flex;align-items:center;gap:4px;padding:3px;flex:none;overflow:auto;scrollbar-width:thin}
+.dk-tabs{background:#222631}
+/* Editing can introduce horizontal overflow. Keep the same content bounds. */
+.dk-tabs:has(>button:nth-child(2)){height:29px;padding-block:0;overflow-y:hidden}
+.dk-tools{width:100%;padding:4px 6px;background:#212532;border:1px solid #414655;border-radius:5px;gap:5px;flex-wrap:wrap}
+.dk-tools select:first-of-type{max-width:184px}
+.dk-legacy-tools{position:fixed;top:5px;left:50%;transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100vw - 16px);flex-wrap:nowrap}
+@media(max-width:1160px){.dk-tools .dk-selection{width:115px}.dk-tools select:first-of-type{max-width:132px}}
+.dk-shell .dk-dialog .vn-field select{width:60%}
+.dk-tools strong{font-size:12px;white-space:nowrap;color:#cec0ff;margin-right:3px}
+.dk-selection{display:flex;align-items:center;gap:8px;flex:none;width:164px;height:27px;padding:0 9px;margin-right:4px;border-radius:4px;background:#39314f;color:#cec0ff;white-space:nowrap;font-size:12px}
+.dk-selection b{overflow:hidden;text-overflow:ellipsis;color:#fff}
+.dk-tools button,.dk-tabs button,.dk-tools select,.dk-dialog button,.dk-pop,.dk-back{font:600 12px "Segoe UI","Yu Gothic UI",sans-serif;display:inline-flex;align-items:center;justify-content:center;border:1px solid #414655;color:#edf0f9;background:#2b303e;border-radius:4px;cursor:pointer;white-space:nowrap;padding:0 9px;height:27px;flex:none}
+.dk-tools button:hover,.dk-tabs button:hover,.dk-dialog button:hover,.dk-pop:hover{border-color:var(--dk-accent)}
+.dk-tools button:disabled{opacity:.45;cursor:default}
+.dk-tools button,.dk-tools select{padding-inline:7px}
+.dk-tools .dk-primary{margin-left:auto;background:var(--dk-accent);border-color:var(--dk-accent);color:#1a1324}
+.dk-tabs button{border-color:transparent;background:transparent;height:23px;color:#afb8ce}
+.dk-editing .dk-tabs:has(>button:only-child){position:absolute;top:2px;left:2px;z-index:5;max-width:calc(100% - 4px);max-height:100%;border-radius:4px;box-shadow:0 2px 5px #0008}
+.dk-editing .dk-tabs button:only-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;display:block}
+.dk-editing .dk-tabs button{cursor:grab}
+.dk-tabs button[aria-pressed=true]{background:#423952;color:#eee5ff}
+.dk-editing .dk-tabs button[aria-pressed=true]{background:#343a48;color:#e4e8f1}
+.dk-editing .dk-tabs button:not(:only-child),.dk-editing .dk-tabs button[aria-current=true]{padding-left:24px}
+.dk-editing .dk-tabs button[aria-current=true]{position:relative;background:var(--dk-accent);color:#1a1324;font-weight:700}
+.dk-editing .dk-tabs button[aria-current=true]:before{content:'';position:absolute;left:10px;top:5px;width:4px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dk-editing .dk-group{cursor:pointer;outline:1px solid #4e5262;outline-offset:-1px;container:edit-panel / inline-size}
+.dk-preview-toggle,.dk-tabs{--preview-width:106px}
+.dk-preview-toggle{position:absolute;z-index:5;right:5px;top:5px;width:var(--preview-width);height:23px;padding:0;display:flex;align-items:center;justify-content:center;gap:5px;background:#252937;color:#c2c8d7;border:1px solid #50566a;border-radius:4px;cursor:pointer;font:600 11px "Segoe UI","Yu Gothic UI",sans-serif}
+.dk-preview-toggle[aria-pressed=true]{background:#393052;border-color:#8471b7;color:#e5daff}
+.dk-preview-toggle:hover{border-color:var(--dk-accent)}
+.dk-editing .dk-group:has(>.dk-preview-toggle:not([hidden]))>.dk-tabs{margin-right:calc(var(--preview-width) + 10px)}
+.dk-editing .dk-group:has(>.dk-preview-toggle:not([hidden]))>.dk-tabs:has(>button:only-child){
+ width:calc(100% - 4px);padding-right:calc(var(--preview-width) + 8px);padding-bottom:9px;margin-right:0;overflow:hidden
+}
+@container edit-panel (max-width:205px){
+ .dk-preview-toggle,.dk-tabs{--preview-width:52px}
+ .dk-preview-toggle span{font-size:0;width:13px;height:10px;border:1px solid;border-radius:70% 15%;transform:rotate(36deg);background:radial-gradient(circle,currentColor 2px,transparent 2.5px)}
+}
+.dk-editing .dk-group:hover{outline-color:#a0a9bf}
+.dk-editing .dk-group.dk-selected:before{content:'';position:absolute;inset:0;z-index:6;pointer-events:none;border:3px solid var(--dk-accent);border-radius:inherit;box-shadow:inset 0 0 0 1px #161222aa}
+.dk-editing .dk-contents{isolation:isolate}
+/* The fixed desk stays mounted until the first layout change. */
+.dk-shell.dk-fixed{position:fixed;inset:0;z-index:10;background:transparent;pointer-events:none}
+.dk-fixed .dk-stage{position:absolute;overflow:hidden}
+.dk-fixed :is(.dk-stage,.dk-tools,.dk-dialog){pointer-events:auto}
+.dk-fixed .dk-group{background:transparent}
+.dk-fixed .dk-x{grid-template-columns:var(--fixed-tracks)}
+.dk-fixed .dk-y{grid-template-rows:var(--fixed-tracks)}
+.dk-fixed .dk-divider{z-index:1}
+.dk-fixed .dk-divider:before{content:'';position:absolute;inset:-3px}
+.dk-group[data-drop]:after{content:'タブに追加';position:absolute;inset:3px;display:grid;place-items:center;background:#6755b9a8;border:2px solid #c2b5ff;border-radius:5px;z-index:8;pointer-events:none;font-weight:700}
+.dk-group[data-drop=left]:after{right:50%;content:'左に分割'}
+.dk-group[data-drop=right]:after{left:50%;content:'右に分割'}
+.dk-group[data-drop=top]:after{bottom:50%;content:'上に分割'}
+.dk-group[data-drop=bottom]:after{top:50%;content:'下に分割'}
+.dk-contents{flex:1;overflow:hidden}
+.dk-body,.dk-widget,.dk-bundle{height:100%;width:100%;min-height:0;min-width:0}
+.dk-body{overflow:auto;scrollbar-width:thin}
+.dk-widget{position:relative}
+.dk-pop{position:absolute;right:3px;top:3px;width:22px;height:22px;padding:0;z-index:4;opacity:.7}
+.dk-back{margin:8px}
+.dk-dialog{margin:auto;width:min(550px,85vw);padding:18px;border-radius:9px;color:#e3e7ef;background:#1a1e29;border:1px solid #424859;max-height:80vh;overflow:auto}
+.dk-dialog::backdrop{background:#000a}
+.dk-dialog button{margin:3px}
+.dk-dialog h3{margin:0 0 15px;font-size:15px}
+.dk-dialog input,.dk-dialog textarea{display:block;width:100%;background:#11141e;color:white;border:1px solid #545969;padding:9px;border-radius:4px}
+.dk-dialog textarea{height:180px}
+.dk-error{color:#ffabb4}
+.dk-preset button:first-child{flex:1;justify-content:flex-start}
+.dk-dialog hr{border:0;border-top:1px solid #373c48}
+#console.dk-host{display:block;flex:1;height:auto;min-height:0}
+#console.dk-host .dk-body>.deck,#console.dk-host .dk-body>#program,#console.dk-host .dk-body>#library{height:100%}
+#console.dk-host .dk-body>.deck{min-width:320px;min-height:288px}
+#console.dk-host .dk-body[data-preview-off] :is(.previewStack .monitor,#programView){display:none}
+#console.dk-host .dk-body>#library{min-width:790px;min-height:155px}
+#console.dk-host .dk-body>#fader{min-width:270px}
+#console.dk-host .dk-body>#effects{min-width:790px}
+:host(.dk-host){grid-template-rows:minmax(0,1fr) 24px;gap:6px}
+:host(.dk-host)>.dk-shell{grid-row:1;margin:0 10px}
+:host(.dk-host)>footer{grid-row:2}
+#performance.compact.dk-host{display:block;overflow:hidden;padding:0;min-height:0}
+#performance.compact.dk-host>[hidden]{display:none!important}
+#performance.compact .dk-shell{height:100%}

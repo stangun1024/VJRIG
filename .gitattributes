@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.zip binary
+*.gif binary
+*.png binary
+*.mp4 binary
+# Preserve the released files, license texts and packaged sample bytes.
+desktop/live.css -text
+ui.css -text
+Samples/video-spectrum/** -text
+THIRD-PARTY.txt -text
+native/LICENSE-Spout.txt -text

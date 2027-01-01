@@ -1,24 +1,32 @@
 # VJRIG
 
-**どんなリグをを作りますか？**
+**どんなリグを作りますか？**
 
 左右のジョグで映像のタイミングを合わせる。サビで6層の映像を一気に重ねる。
 
 VJRIG は、演奏に合わせてパネルを並べ替え、欲しい機能を AI と一緒にアドオンとして作れる Windows 用 VJ ソフトです。
 
-**[Windows x64 版をダウンロード（ZIP）](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.5/VJRIG-v0.1.0-win-x64.zip)**　·　[紹介動画（70秒・音あり・MP4）](https://raw.githubusercontent.com/stangun1024/VJRIG/main/preview.mp4)　·　[リリース情報](https://github.com/stangun1024/VJRIG/releases/tag/v0.1.0-preview.5)
+**[Windows x64 版をダウンロード（ZIP）](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.6/VJRIG-v0.1.0-win-x64.zip)**　·　[紹介動画（70秒・音あり・MP4）](https://raw.githubusercontent.com/stangun1024/VJRIG/main/preview.mp4)　·　[リリース情報](https://github.com/stangun1024/VJRIG/releases/tag/v0.1.0-preview.6)
 
 [![紹介動画の抜粋。左から2デッキのクロスフェード、MATRIX 6での映像合成、音に合わせて映像を切り抜くVideo Spectrum](guide/showcase.gif)](https://raw.githubusercontent.com/stangun1024/VJRIG/main/preview.mp4)
 
-**Developer Preview 5 ｜ MCP・Video Spectrum 同梱**　練習映像30本付き。AI や外部機材がなくても演奏できます。
+**Developer Preview 6 ｜ 本体ソース公開・お知らせ機能を追加**　練習映像30本付き。AI や外部機材がなくても演奏できます。
 
 > 動画では会話と操作を一部再現し、導入手順を短縮しています。右の **Video Spectrum** は同梱の追加アドオンです。AI からの配置編集やタグ操作には [Codex 連携の設定](sdk/CODEX.md)が必要です。
 
 VJ System は VJRIG に改名しました。旧版を終了してデータをバックアップし、新しいフォルダに展開して **VJRIG.cmd** を起動してください。素材ライブラリ、キュー、卓の保存先は従来と同じです。OBS の「VJ System PROGRAM」、Spout・NDI の「VJ System」、Codex の登録名 `vjsystem` も引き続き使えます。
 
+## Preview 6 の新機能
+
+歯車 →「アプリの更新」→「更新を確認」で、最新バージョンとお知らせを確認できます。起動時の自動確認は同じ画面でオフにできます。再生・録画・外部出力中は自動通知を表示しません。
+
+[本体ソース](https://github.com/stangun1024/VJRIG/blob/v0.1.0-preview.6/desktop/main.cjs)・[開発手順](https://github.com/stangun1024/VJRIG/blob/v0.1.0-preview.6/CONTRIBUTING.md)・[macOS 移植メモ](https://github.com/stangun1024/VJRIG/blob/v0.1.0-preview.6/MACOS.md)
+
+**Mac で起動を試してくれる方を募集しています。** macOS 版はまだ実機未検証です。空の卓が開くかどうかだけでも、[Issues](https://github.com/stangun1024/VJRIG/issues) でお知らせください。
+
 ## 青いリングと橙の格子で、最初のミックス
 
-1. [本体 ZIP](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.5/VJRIG-v0.1.0-win-x64.zip) と [照合用の .sha256](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.5/VJRIG-v0.1.0-win-x64.zip.sha256) を保存します。PowerShell で `Get-FileHash .\VJRIG-v0.1.0-win-x64.zip` を実行し、値を照合します。GitHub の「Source code」には実行環境が含まれません。
+1. [本体 ZIP](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.6/VJRIG-v0.1.0-win-x64.zip) と [照合用の .sha256](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.6/VJRIG-v0.1.0-win-x64.zip.sha256) を保存します。PowerShell で `Get-FileHash .\VJRIG-v0.1.0-win-x64.zip` を実行し、値を照合します。GitHub の「Source code」には実行環境が含まれません。
 2. ZIP を新しいフォルダにすべて展開し、**はじめに.html** を開きます。**VJRIG.cmd** をダブルクリックして「取得して起動」を選びます。初回は [FFmpeg 9.0.1 と FFprobe](https://github.com/GyanD/codexffmpeg/releases/tag/9.0.1) を取得します（約111 MB）。手動配置の手順もガイドにあります。
 3. 左下の **First Mix** で **A-Orbit** を選び、右下の「A にロード」を押します。次に **B-Grid** を「B にロード」します。
 4. **PROGRAM** の下のフェーダーを左から右へ。中央で青と橙が重なります。端まで動かしたら、**CUT** で瞬時に、**AUTO** でゆっくり切り替えてみてください。

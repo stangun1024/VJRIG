@@ -1,5 +1,11 @@
 # 変更履歴
 
+## v0.1.0 Developer Preview 6
+
+- 歯車 →「アプリの更新」→「更新を確認」で、最新バージョンとお知らせを確認できます。起動時の自動確認は同じ画面でオフにできます。再生・録画・外部出力中は自動通知を表示しません。
+- 「今後表示しない」で個別のお知らせを非表示にできます。
+- Windows 版と同じ本体ソース、テスト、開発手順を公開しました。[本体ソース](https://github.com/stangun1024/VJRIG/blob/v0.1.0-preview.6/desktop/main.cjs)・[開発手順](https://github.com/stangun1024/VJRIG/blob/v0.1.0-preview.6/CONTRIBUTING.md)・[macOS 移植メモ](https://github.com/stangun1024/VJRIG/blob/v0.1.0-preview.6/MACOS.md)
+
 ## v0.1.0 Developer Preview 5
 
 - VJ System は VJRIG に改名しました。旧版を終了してデータをバックアップし、新しいフォルダに展開して **VJRIG.cmd** を起動してください。素材ライブラリ、キュー、卓の保存先は従来と同じです。OBS の「VJ System PROGRAM」、Spout・NDI の「VJ System」、Codex の登録名 `vjsystem` も引き続き使えます。
