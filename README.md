@@ -6,7 +6,7 @@
 
 VJRIG は、演奏に合わせてパネルを並べ替え、欲しい機能を AI と一緒にアドオンとして作れる Windows 用 VJ ソフトです。
 
-**[Windows x64 版をダウンロード（ZIP）](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.6/VJRIG-v0.1.0-win-x64.zip)**　·　[紹介動画（70秒・音あり・MP4）](https://raw.githubusercontent.com/stangun1024/VJRIG/main/preview.mp4)　·　[リリース情報](https://github.com/stangun1024/VJRIG/releases/tag/v0.1.0-preview.6)
+**[Windows x64 版をダウンロード（ZIP）](https://github.com/stangun1024/VJRIG/releases/download/v0.1.0-preview.6/VJRIG-v0.1.0-win-x64.zip)**　·　[紹介動画（70秒・音あり・MP4）](https://raw.githubusercontent.com/stangun1024/VJRIG/main/preview.mp4)　·　[リリース情報](https://github.com/stangun1024/VJRIG/releases/tag/v0.1.0-preview.6)　·　[公式プラグイン集](https://github.com/stangun1024/VJRIG-Plugins)
 
 [![紹介動画の抜粋。左から2デッキのクロスフェード、MATRIX 6での映像合成、音に合わせて映像を切り抜くVideo Spectrum](guide/showcase.gif)](https://raw.githubusercontent.com/stangun1024/VJRIG/main/preview.mp4)
 
@@ -64,6 +64,10 @@ Codex は別途必要です。展開先で **Setup-Codex.cmd** を実行し、�
 > CUT の隣に AUTO ボタンを追加して。A と B の割合はそのまま表示して、独立したパネルとして「ページ編集」から追加できるようにしてほしい。登録方法と元に戻す手順も教えて。
 
 [元のパネル](Samples/switcher/main.mjs)と[完成例](Samples/complete/main.mjs)を見比べると、違いは `makeButton('AUTO', 'auto')` の1行です。**はじめに.html** の「CUTボタンを改造する」に沿って、コピーに独自の ID を付け、開発フォルダとして登録します。作ったパネルは ZIP に書き出して共有できます。
+
+### 公式プラグイン集
+
+[**VJRIG-Plugins**](https://github.com/stangun1024/VJRIG-Plugins) では、映像エフェクトや音声解析、外部機器との連携に使えるアドオンを順次公開する予定です。現在は初回公開の準備中です。オンラインカタログの登録方法もこちらで確認できます。
 
 ### もっと試すなら
 
